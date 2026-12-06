@@ -326,3 +326,10 @@ html, body{ background:var(--page) !important; }
 .sr-pad[data-k="del"]{ font-size:14px; color:var(--ink2); }
 .sr-pad.ok{ background:var(--tomato); border-color:var(--tomato); color:#fff; font-size:15px; }
 .lk-controls:has(.sr-main), .lk-controls:has(.sr-puz), .lk-controls:has(.hunt-card){ flex-direction:column; align-items:stretch; }
+
+/* ---------------- Enchanted Forest pad ---------------- */
+.fr-pad{ width:100%; display:flex; align-items:center; justify-content:center; gap:8px; }
+.fr-ud{ display:flex; flex-direction:column; gap:6px; }
+.fr-b{ width:52px; height:46px; border-radius:14px; border:2px solid var(--ink); background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer; touch-action:manipulation; }
+.fr-b:active{ background:var(--ink); color:#fff; }
+.fr-undo{ width:auto; padding:0 12px; height:40px; border-width:1.5px; border-color:var(--line); font:600 13px var(--body); color:var(--ink2); }

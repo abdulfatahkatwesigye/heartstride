@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#2a0a3d" />
+<title>Heartstride: A Journey of Us</title>
+<meta name="description" content="Heartstride: a romantic match-3 and endless runner adventure, made for Nadia." />
+
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,wght@0,400;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/game.css" />
+<link rel="stylesheet" href="css/runner.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/minigames.css" />
+<link rel="stylesheet" href="css/love.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <section id="screen-loading" class="screen active">
+    <div class="loading-wrap">
+      <div class="loading-heart">
+        <svg viewBox="0 0 100 100" class="heart-svg" aria-hidden="true">
+          <path d="M50 88 C20 65 4 45 4 26 C4 10 16 2 30 2 C40 2 47 8 50 16 C53 8 60 2 70 2 C84 2 96 10 96 26 C96 45 80 65 50 88 Z"/>
+        </svg>
+      </div>
+      <p class="loading-title">Heartstride</p>
+      <p class="loading-sub">A Journey of Us</p>
+      <div class="loading-bar"><div class="loading-bar-fill" id="loadingBarFill"></div></div>
+      <p class="loading-hint" id="loadingHint">Warming up the road ahead&hellip;</p>
+    </div>
+  </section>
+
+  <!-- ===================== CINEMATIC INTRO ===================== -->
+  <section id="screen-cinematic" class="screen">
+    <div class="cine-sky">
+      <div class="cine-stars"></div>
+      <div class="cine-glow"></div>
+      <div class="cine-particles" id="cineParticles"></div>
+      <div class="cine-road"></div>
+      <div class="cine-hill cine-hill--back"></div>
+      <div class="cine-hill cine-hill--front"></div>
+    </div>
+
+    <div class="cine-characters" id="cineCharacters">
+      <!-- populated by characters.js -->
+    </div>
+
+    <div class="cine-textbox" id="cineTextbox">
+      <p class="cine-line" id="cineLine"></p>
+      <button class="cine-skip" id="cineSkipBtn" type="button">Skip</button>
+    </div>
+
+    <div class="cine-choice" id="cineChoice">
+      <p class="cine-choice-prompt">Ready?</p>
+      <div class="cine-choice-buttons">
+        <button class="btn btn-choice" id="choiceHoldMine" type="button">HOLD MY HAND <span class="heart-tiny">&#10084;</span></button>
+        <button class="btn btn-choice" id="choiceHoldHers" type="button">I&rsquo;LL HOLD YOURS <span class="heart-tiny">&#10084;</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOME SCREEN ===================== -->
+  <section id="screen-home" class="screen">
+    <div class="home-bg">
+      <div class="home-sky"></div>
+      <div class="home-clouds"></div>
+      <div class="home-hills"></div>
+      <div class="home-sparkles" id="homeSparkles"></div>
+    </div>
+
+    <header class="home-header">
+      <div class="home-title-wrap">
+        <h1 class="home-title">Heartstride</h1>
+        <p class="home-subtitle">A Journey of Us</p>
+      </div>
+      <div class="home-currency">
+        <span class="currency-pill"><span class="currency-icon">&#10084;</span><span id="homeLovePoints">0</span></span>
+        <span class="currency-pill"><span class="currency-icon">&#11088;</span><span id="homeStars">0</span></span>
+      </div>
+    </header>
+
+    <div class="home-stage" id="homeStage">
+      <!-- characters rendered here -->
+    </div>
+
+    <p class="home-message" id="homeMessage"></p>
+
+    <nav class="home-nav">
+      <button class="nav-tile nav-tile--primary" data-nav="map" type="button">
+        <span class="nav-tile-icon">&#127942;</span><span>Play</span>
+      </button>
+      <button class="nav-tile" data-nav="match3-select" type="button">
+        <span class="nav-tile-icon">&#128142;</span><span>Love Match</span>
+      </button>
+      <button class="nav-tile" data-nav="runner-select" type="button">
+        <span class="nav-tile-icon">&#127939;</span><span>Together Run</span>
+      </button>
+      <button class="nav-tile" data-nav="minigames-select" type="button">
+        <span class="nav-tile-icon">&#128149;</span><span>Sweet Games</span>
+      </button>
+      <button class="nav-tile" data-nav="story" type="button">
+        <span class="nav-tile-icon">&#128214;</span><span>Our Story</span>
+      </button>
+      <button class="nav-tile" data-nav="memories" type="button">
+        <span class="nav-tile-icon">&#128247;</span><span>Memories</span>
+      </button>
+      <button class="nav-tile" data-nav="wardrobe" type="button">
+        <span class="nav-tile-icon">&#128092;</span><span>Wardrobe</span>
+      </button>
+      <button class="nav-tile" data-nav="rewards" type="button">
+        <span class="nav-tile-icon">&#127873;</span><span>Rewards</span>
+      </button>
+      <button class="nav-tile" data-nav="settings" type="button">
+        <span class="nav-tile-icon">&#9881;</span><span>Settings</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ===================== WORLD MAP ===================== -->
+  <section id="screen-map" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Our Journey</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="map-scroll" id="mapScroll"></div>
+  </section>
+
+  <!-- ===================== MATCH 3 LEVEL SELECT ===================== -->
+  <section id="screen-match3-select" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Love Match</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="level-grid" id="levelGrid"></div>
+  </section>
+
+  <!-- ===================== MATCH 3 GAME ===================== -->
+  <section id="screen-match3" class="screen">
+    <div class="m3-topbar">
+      <button class="btn-back" id="m3ExitBtn" type="button">&#8592;</button>
+      <div class="m3-objective" id="m3Objective"></div>
+      <div class="m3-moves"><span id="m3Moves">0</span><small>moves</small></div>
+    </div>
+    <div class="m3-score-row">
+      <div class="m3-score-track">
+        <div class="m3-score-fill" id="m3ScoreFill"></div>
+        <div class="m3-star-marker" style="left:33%"></div>
+        <div class="m3-star-marker" style="left:66%"></div>
+      </div>
+      <div class="m3-score-value"><span id="m3Score">0</span> pts</div>
+    </div>
+    <div class="m3-board-wrap">
+      <canvas id="m3Canvas"></canvas>
+      <div class="m3-combo-banner" id="m3ComboBanner"></div>
+    </div>
+    <div class="m3-message-toast" id="m3MessageToast"></div>
+
+    <div class="modal-overlay" id="m3SpecialsTipOverlay">
+      <div class="modal-card">
+        <h3>A few things worth knowing</h3>
+        <p>Line up 4 in a row and you'll get a rocket that clears a whole line.</p>
+        <p>Line up 5 and you'll get a rainbow heart that clears every piece of one kind.</p>
+        <p>Match an L or T shape and you'll get a bomb that clears the area around it.</p>
+        <p>Swap two of these together for something even bigger.</p>
+        <button class="btn btn-primary" id="m3SpecialsTipBtn" type="button">Got it</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="m3PauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="m3ResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="m3RestartBtn" type="button">Restart Level</button>
+        <button class="btn btn-ghost" id="m3QuitBtn" type="button">Exit to Map</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="m3ResultOverlay">
+      <div class="modal-card modal-card--result" id="m3ResultCard"></div>
+    </div>
+  </section>
+
+  <!-- ===================== RUNNER STAGE SELECT ===================== -->
+  <section id="screen-runner-select" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Together Run</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="world-grid" id="worldGrid"></div>
+  </section>
+
+  <!-- ===================== RUNNER GAME ===================== -->
+  <section id="screen-runner" class="screen">
+    <div id="runnerCanvasWrap">
+      <canvas id="runnerCanvas"></canvas>
+    </div>
+
+    <div class="run-hud">
+      <button class="btn-back btn-back--light" id="runExitBtn" type="button">&#8592;</button>
+      <div class="run-hud-center">
+        <div class="run-stat"><span class="run-stat-icon">&#128140;</span><span id="runDistance">0m</span></div>
+        <div class="run-multiplier" id="runMultiplier">x1</div>
+      </div>
+      <div class="run-hud-right">
+        <span class="run-stat"><span class="run-stat-icon">&#10084;</span><span id="runHearts">0</span></span>
+        <button class="run-icon-btn" id="runPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+      </div>
+    </div>
+
+    <div class="run-powerup-hud" id="runPowerupHud"></div>
+
+    <div class="run-love-combo" id="runLoveCombo"></div>
+    <div class="run-toast" id="runToast"></div>
+
+    <div class="run-touch-controls" id="runTouchControls">
+      <div class="run-touch-hint" id="runTouchHint">Swipe to move, jump and slide</div>
+    </div>
+
+    <div class="modal-overlay" id="runPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="runResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="runRestartBtn" type="button">Restart Run</button>
+        <button class="btn btn-ghost" id="runQuitBtn" type="button">Exit to Worlds</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="runReunionOverlay">
+      <div class="modal-card">
+        <h3>You got separated&hellip;</h3>
+        <p>Tap the beat to find each other again.</p>
+        <button class="btn btn-primary run-reunion-btn" id="runReunionBtn" type="button">Reach Out</button>
+        <div class="reunion-progress"><div class="reunion-progress-fill" id="reunionProgressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="runResultOverlay">
+      <div class="modal-card modal-card--result" id="runResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="runStartOverlay">
+      <div class="modal-card">
+        <h3 id="runWorldTitle">The First Road</h3>
+        <p id="runWorldDesc">A quiet stretch where it all begins.</p>
+        <button class="btn btn-primary" id="runStartBtn" type="button">Start Running</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SWEET GAMES HUB ===================== -->
+  <section id="screen-minigames-select" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Sweet Games</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <p class="mg-hub-intro">Eight little games, all set in the same soft, romantic world &mdash; play them in any order.</p>
+    <button class="mg-complete-banner" id="mgCompleteBanner" type="button" style="display:none">
+      <span class="mg-complete-banner-icon">&#10024;</span>
+      <span class="mg-complete-banner-text">All six games complete. There's something waiting for you.</span>
+      <span class="mg-complete-banner-arrow">&#8594;</span>
+    </button>
+    <div class="mg-hub-grid" id="mgHubGrid"></div>
+  </section>
+
+  <!-- ===================== HEART DODGE ===================== -->
+  <section id="screen-heart-dodge" class="screen mg-screen">
+    <canvas id="hdCanvas" class="mg-canvas"></canvas>
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light" id="hdExitBtn" type="button">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat"><span class="mg-stat-icon">&#9201;</span><span id="hdTime">0s</span></div>
+      </div>
+      <button class="run-icon-btn" id="hdPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="mg-powerup-hud" id="hdPowerupHud"></div>
+    <div class="mg-toast" id="hdToast"></div>
+
+    <div class="modal-overlay" id="hdPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="hdResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="hdRestartBtn" type="button">Restart</button>
+        <button class="btn btn-ghost" id="hdQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="hdResultOverlay">
+      <div class="modal-card modal-card--result" id="hdResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="hdStartOverlay">
+      <div class="modal-card">
+        <h3>Heart Dodge</h3>
+        <p>Drag or swipe to weave through everything in your way. Survive as long as you can.</p>
+        <button class="btn btn-primary" id="hdStartBtn" type="button">Start Dodging</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KEEP THE FLAME ===================== -->
+  <section id="screen-keep-the-flame" class="screen mg-screen">
+    <canvas id="ktfCanvas" class="mg-canvas"></canvas>
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light" id="ktfExitBtn" type="button">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat"><span class="mg-stat-icon">&#9201;</span><span id="ktfTime">0s</span></div>
+        <div class="mg-multiplier" id="ktfMultiplier">x1</div>
+      </div>
+      <button class="run-icon-btn" id="ktfPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row">
+      <span class="ktf-stage-label" id="ktfStage">Stage 1</span>
+      <div class="ktf-strength-track"><div class="ktf-strength-fill" id="ktfStrengthFill"></div></div>
+    </div>
+    <div class="mg-powerup-hud" id="ktfPowerupHud"></div>
+    <div class="mg-toast" id="ktfToast"></div>
+
+    <div class="modal-overlay" id="ktfPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="ktfResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="ktfRestartBtn" type="button">Restart</button>
+        <button class="btn btn-ghost" id="ktfQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="ktfResultOverlay">
+      <div class="modal-card modal-card--result" id="ktfResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="ktfStartOverlay">
+      <div class="modal-card">
+        <h3>Keep the Flame</h3>
+        <p>Drag your hand to shield a small flame from the wind and rain. Hold it close to warm the flame, or reach out to block what's coming. Keep it alive as long as you can.</p>
+        <button class="btn btn-primary" id="ktfStartBtn" type="button">Start</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ESCAPE THE HEART MAZE ===================== -->
+  <section id="screen-escape-maze" class="screen mg-screen">
+    <canvas id="escCanvas" class="mg-canvas"></canvas>
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light" id="escExitBtn" type="button">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat"><span class="mg-stat-icon">&#128099;</span><span id="escSteps">0</span></div>
+        <div class="mg-stat"><span class="mg-stat-icon">&#9201;</span><span id="escTime">0s</span></div>
+      </div>
+      <button class="run-icon-btn" id="escPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row" id="escStageRow">
+      <span class="ktf-stage-label" id="escLevelLabel">Level 1</span>
+      <div class="ktf-strength-track esc-timer-track" id="escTimerTrack"><div class="esc-timer-fill" id="escTimerFill"></div></div>
+      <button class="levels-menu-btn" id="escLevelsBtn" type="button">Levels</button>
+    </div>
+    <div class="mg-toast esc-toast" id="escToast"></div>
+
+    <div class="modal-overlay" id="escPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="escResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="escRestartBtn" type="button">Restart</button>
+        <button class="btn btn-ghost" id="escPauseLevelsBtn" type="button">Choose a Level</button>
+        <button class="btn btn-ghost" id="escQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="escResultOverlay">
+      <div class="modal-card modal-card--result" id="escResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="escStartOverlay">
+      <div class="modal-card">
+        <h3>Escape the Heart Maze</h3>
+        <p>Swipe, drag, or use the arrow keys to find your way to the heart. Take all the time you need.</p>
+        <button class="btn btn-primary" id="escStartBtn" type="button">Start</button>
+        <button class="btn btn-ghost" id="escStartLevelsBtn" type="button">Choose a Level</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="escLevelsOverlay">
+      <div class="modal-card modal-card--levels">
+        <h3>Choose a Maze</h3>
+        <p id="escLevelsBlurb">Pick any maze you've reached. The next one opens when you finish.</p>
+        <div class="level-grid" id="escLevelGrid"></div>
+        <button class="btn btn-ghost" id="escLevelsCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="escIntroOverlay">
+      <div class="modal-card modal-card--intro">
+        <div class="intro-line" id="escIntroLine"></div>
+        <button class="btn btn-primary" id="escIntroNextBtn" type="button">Next</button>
+        <button class="btn btn-ghost intro-skip" id="escIntroSkip" type="button">Skip</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FIND THE HIDDEN HEARTS ===================== -->
+  <section id="screen-find-hearts" class="screen mg-screen">
+    <div class="fh-scene" id="fhScene">
+      <div class="fh-sky" id="fhSky"></div>
+      <div class="fh-ambient" id="fhAmbientBack"></div>
+      <div class="fh-stage" id="fhStage"></div>
+      <div class="fh-ambient fh-ambient--front" id="fhAmbientFront"></div>
+    </div>
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light fh-hud-btn" id="fhExitBtn" type="button" aria-label="Back">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat" id="fhFoundStat"><span class="mg-stat-icon">&#10084;</span><span id="fhFound">0/3</span></div>
+        <div class="mg-stat" id="fhTimeStat"><span class="mg-stat-icon">&#9201;</span><span id="fhTime">45s</span></div>
+      </div>
+      <button class="run-icon-btn" id="fhPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row">
+      <span class="ktf-stage-label" id="fhStageLabel">Level 1</span>
+      <div class="ktf-strength-track"><div class="ktf-strength-fill" id="fhTimeFill" style="width:100%"></div></div>
+      <button class="levels-menu-btn fh-hud-btn" id="fhLevelsBtn" type="button">Levels</button>
+    </div>
+    <div class="mg-toast fh-toast" id="fhToast"></div>
+
+    <div class="modal-overlay" id="fhPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="fhResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="fhRestartBtn" type="button">Restart Level</button>
+        <button class="btn btn-ghost" id="fhQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="fhResultOverlay">
+      <div class="modal-card modal-card--result" id="fhResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="fhLevelsOverlay">
+      <div class="modal-card modal-card--levels">
+        <h3>Choose a Level</h3>
+        <p>Every scene you've unlocked is here to replay.</p>
+        <div class="level-grid fh-level-grid" id="fhLevelGrid"></div>
+        <button class="btn btn-ghost" id="fhLevelsCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="fhIntroOverlay">
+      <div class="modal-card modal-card--intro">
+        <p class="intro-line" id="fhIntroLine"></p>
+        <button class="btn btn-primary" id="fhIntroNextBtn" type="button">Next</button>
+        <button class="btn btn-ghost intro-skip" id="fhIntroSkipBtn" type="button">Skip</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="fhStartOverlay">
+      <div class="modal-card">
+        <h3>Find the Hidden Hearts</h3>
+        <p>Every scene is hiding a few little hearts. Tap them when you spot them &mdash; no rush, and wrong taps are free.</p>
+        <p class="fh-start-scene" id="fhStartScene">Level 1 &middot; Morning Garden</p>
+        <button class="btn btn-primary" id="fhStartBtn" type="button">Start Looking</button>
+        <button class="btn btn-ghost" id="fhStartLevelsBtn" type="button">Choose a Level</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LUCKY CARD ===================== -->
+  <section id="screen-lucky-card" class="screen mg-screen lc-screen">
+    <div class="lc-bg" aria-hidden="true"></div>
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light" id="lcExitBtn" type="button">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat" id="lcScoreStat"><span class="mg-stat-icon">&#10024;</span><span id="lcScore">0</span></div>
+        <div class="mg-stat"><span class="mg-stat-icon">&#127183;</span><span id="lcPicks">1 pick</span></div>
+      </div>
+      <button class="run-icon-btn" id="lcPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row">
+      <span class="ktf-stage-label" id="lcLevelLabel">Level 1 of 7</span>
+      <button class="levels-menu-btn" id="lcLevelsBtn" type="button">Levels</button>
+    </div>
+
+    <div class="lc-board" id="lcBoard">
+      <p class="lc-hint" id="lcHint"></p>
+      <div class="lc-peek" id="lcPeek"><span class="lc-peek-fill" id="lcPeekFill"></span></div>
+      <div class="lc-grid" id="lcGrid"></div>
+      <p class="lc-status" id="lcStatus"></p>
+      <div class="lc-deck-row" id="lcDeckRow" aria-label="Cards in this deck"></div>
+      <div class="lc-combo" id="lcCombo"></div>
+    </div>
+    <div class="mg-toast lc-toast" id="lcToast"></div>
+
+    <div class="modal-overlay" id="lcPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="lcResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="lcRestartBtn" type="button">Restart Level</button>
+        <button class="btn btn-ghost" id="lcPauseLevelsBtn" type="button">Choose Level</button>
+        <button class="btn btn-ghost" id="lcQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="lcSecretOverlay">
+      <div class="modal-card lc-secret-card">
+        <h3 id="lcSecretTitle">&#128275; A secret</h3>
+        <p id="lcSecretText"></p>
+        <div class="lc-secret-row" id="lcSecretRow"></div>
+        <p class="lc-secret-reward" id="lcSecretReward"></p>
+        <button class="btn btn-primary" id="lcSecretBtn" type="button">Keep Going</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="lcResultOverlay">
+      <div class="modal-card modal-card--result lc-result-card" id="lcResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="lcStartOverlay">
+      <div class="modal-card lc-start-card">
+        <p class="lc-start-kicker" id="lcStartKicker">Level 1 of 7</p>
+        <h3 id="lcStartTitle">Lucky Card</h3>
+        <p id="lcStartDesc">Pick wisely. Every card holds something different.</p>
+        <div class="lc-deck-row" id="lcStartDeck"></div>
+        <p class="lc-start-meta" id="lcStartMeta"></p>
+        <button class="btn btn-primary" id="lcStartBtn" type="button">Deal the Cards</button>
+        <button class="btn btn-ghost" id="lcStartLevelsBtn" type="button">Choose Level</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="lcIntroOverlay">
+      <div class="modal-card modal-card--intro">
+        <div class="lc-fan" aria-hidden="true">
+          <span class="lc-fan-card" style="--r:-14deg;--y:8px"><span class="lc-card-face lc-card-back"><span class="lc-card-emblem">&#10084;</span></span></span>
+          <span class="lc-fan-card" style="--r:0deg;--y:-4px"><span class="lc-card-face lc-card-back"><span class="lc-card-emblem">&#10084;</span></span></span>
+          <span class="lc-fan-card" style="--r:14deg;--y:8px"><span class="lc-card-face lc-card-back"><span class="lc-card-emblem">&#10084;</span></span></span>
+        </div>
+        <div class="intro-line lc-intro-line" id="lcIntroLine1"></div>
+        <div class="intro-line lc-intro-line lc-intro-line-2" id="lcIntroLine2"></div>
+        <button class="btn btn-primary" id="lcIntroGoBtn" type="button">Deal Me In</button>
+        <button class="btn btn-ghost intro-skip" id="lcIntroSkipBtn" type="button">Skip</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="lcLevelsOverlay">
+      <div class="modal-card modal-card--levels">
+        <h3>Choose a Level</h3>
+        <p>Seven decks. Each one unlocks when you clear the one before it.</p>
+        <div class="level-grid" id="lcLevelGrid"></div>
+        <button class="btn btn-ghost" id="lcLevelsCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEFUSE THE LOVE BOMB ===================== -->
+  <section id="screen-defuse-bomb" class="screen mg-screen">
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light" id="dbExitBtn" type="button" aria-label="Back">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat"><span class="mg-stat-icon">&#128163;</span><span id="dbLevelStat">1/7</span></div>
+        <div class="mg-stat db-time-stat" id="dbTimeStat"><span class="mg-stat-icon">&#9201;</span><span id="dbTime">60s</span></div>
+      </div>
+      <button class="run-icon-btn" id="dbPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row">
+      <span class="ktf-stage-label" id="dbStageLabel">Level 1</span>
+      <div class="ktf-strength-track"><div class="db-timer-fill" id="dbTimerFill"></div></div>
+      <button class="levels-menu-btn" id="dbLevelsBtn" type="button">Levels</button>
+    </div>
+
+    <div class="db-stage" id="dbStage">
+      <div class="db-stage-inner">
+        <div class="db-bomb" id="dbBomb"></div>
+        <div class="db-steps" id="dbSteps"></div>
+        <div class="db-panel db-clues" id="dbClues"></div>
+        <div class="db-panel db-puzzle" id="dbPuzzle"></div>
+      </div>
+    </div>
+    <div class="mg-toast" id="dbToast"></div>
+
+    <div class="modal-overlay" id="dbPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <p>The bomb is taking a little nap. The clock is too.</p>
+        <button class="btn btn-primary" id="dbResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="dbRestartBtn" type="button">Restart Level</button>
+        <button class="btn btn-ghost" id="dbQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="dbResultOverlay">
+      <div class="modal-card modal-card--result" id="dbResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="dbLevelsOverlay">
+      <div class="modal-card modal-card--levels">
+        <h3>Choose a Level</h3>
+        <p>New levels unlock as you defuse them.</p>
+        <div class="level-grid db-level-grid" id="dbLevelGrid"></div>
+        <button class="btn btn-ghost" id="dbLevelsCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="dbIntroOverlay">
+      <div class="modal-card modal-card--intro">
+        <div class="intro-line" id="dbIntroLine"></div>
+        <button class="btn btn-primary" id="dbIntroNextBtn" type="button">Next</button>
+        <button class="btn btn-ghost intro-skip" id="dbIntroSkipBtn" type="button">Skip intro</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="dbStartOverlay">
+      <div class="modal-card">
+        <h3>Defuse the Love Bomb</h3>
+        <p id="dbStartText">Read the clues, crack the locks, cut the right wire. Every answer is on screen.</p>
+        <button class="btn btn-primary" id="dbStartBtn" type="button">Start Level 1</button>
+        <button class="btn btn-ghost" id="dbStartLevelsBtn" type="button">Choose a Level</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== START AGAIN ===================== -->
+  <section id="screen-start-again" class="screen mg-screen">
+    <div class="sa-stage" id="saStage"></div>
+    <div class="mg-hud">
+      <button class="btn-back btn-back--light" id="saExitBtn" type="button">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat"><span class="mg-stat-icon">&#129513;</span><span id="saCount">0/0</span></div>
+        <div class="mg-stat"><span class="mg-stat-icon">&#128151;</span><span id="saLevelNum">Lv 1</span></div>
+      </div>
+      <button class="run-icon-btn" id="saPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row">
+      <span class="ktf-stage-label" id="saStageLabel">Level 1</span>
+      <span class="sa-sections" id="saSections"></span>
+      <button class="levels-menu-btn" id="saLevelsBtn" type="button">Levels</button>
+    </div>
+    <div class="sa-hint" id="saHint" role="status" aria-live="polite"></div>
+    <div class="mg-toast sa-toast" id="saToast"></div>
+
+    <div class="modal-overlay" id="saPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="saResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="saRestartBtn" type="button">Restart Level</button>
+        <button class="btn btn-ghost" id="saQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="saResultOverlay">
+      <div class="modal-card modal-card--result" id="saResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="saStartOverlay">
+      <div class="modal-card">
+        <h3>Start Again</h3>
+        <p id="saStartText">Drag each piece back to its place and watch the colour return as the heart comes back together.</p>
+        <button class="btn btn-primary" id="saStartBtn" type="button">Begin</button>
+        <button class="btn btn-ghost" id="saStartLevelsBtn" type="button">Choose Level</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="saIntroOverlay">
+      <div class="modal-card modal-card--intro">
+        <div class="intro-line" id="saIntroLine"></div>
+        <button class="btn btn-ghost intro-skip" id="saIntroSkip" type="button">Skip</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="saLevelsOverlay">
+      <div class="modal-card modal-card--levels">
+        <h3>Choose a Level</h3>
+        <p>Every level you finish opens the next one.</p>
+        <div class="level-grid" id="saLevelGrid"></div>
+        <button class="btn btn-ghost" id="saLevelsClose" type="button">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DON'T LET US BREAK ===================== -->
+  <section id="screen-dont-break" class="screen mg-screen">
+    <canvas id="dnbCanvas" class="mg-canvas"></canvas>
+    <div class="mg-hud" id="dnbHud">
+      <button class="btn-back btn-back--light" id="dnbExitBtn" type="button">&#8592;</button>
+      <div class="mg-hud-center">
+        <div class="mg-stat"><span class="mg-stat-icon">&#9201;</span><span id="dnbTime">0s</span></div>
+        <div class="mg-multiplier" id="dnbMultiplier">x1</div>
+      </div>
+      <button class="run-icon-btn" id="dnbPauseBtn" type="button" aria-label="Pause">&#10073;&#10073;</button>
+    </div>
+    <div class="ktf-stage-row dnb-stage-row" id="dnbStageRow">
+      <span class="ktf-stage-label" id="dnbStage">Stage 1</span>
+      <div class="dnb-health dnb-health--you" id="dnbHeartL">
+        <span class="dnb-health-name">You</span>
+        <div class="ktf-strength-track dnb-health-track"><div class="ktf-strength-fill dnb-health-fill dnb-health-fill--you" id="dnbHeartLFill"></div></div>
+      </div>
+      <div class="dnb-health dnb-health--me" id="dnbHeartR">
+        <span class="dnb-health-name">Me</span>
+        <div class="ktf-strength-track dnb-health-track"><div class="ktf-strength-fill dnb-health-fill dnb-health-fill--me" id="dnbHeartRFill"></div></div>
+      </div>
+    </div>
+    <div class="mg-powerup-hud dnb-ability-hud" id="dnbPowerupHud" style="display:none"></div>
+    <div class="mg-toast dnb-toast" id="dnbToast"></div>
+    <div class="hd-milestone-banner dnb-milestone-banner" id="dnbMilestoneBanner"></div>
+
+    <div class="modal-overlay" id="dnbPauseOverlay">
+      <div class="modal-card">
+        <h3>Paused</h3>
+        <button class="btn btn-primary" id="dnbResumeBtn" type="button">Resume</button>
+        <button class="btn btn-ghost" id="dnbRestartBtn" type="button">Restart</button>
+        <button class="btn btn-ghost" id="dnbQuitBtn" type="button">Exit</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="dnbResultOverlay">
+      <div class="modal-card modal-card--result" id="dnbResultCard"></div>
+    </div>
+
+    <div class="modal-overlay" id="dnbStartOverlay">
+      <div class="modal-card">
+        <h3>Don't Let Us Break</h3>
+        <p>Two hearts, one pair of hands. Drag to catch the good things and block the bad ones before they reach either of us. If either heart breaks, so do we.</p>
+        <div class="dnb-legend">
+          <div class="dnb-legend-row dnb-legend-row--good"><span class="dnb-legend-tag">Catch</span><span>❤️ 💬 🤝 😂 ✨ 🌱</span></div>
+          <div class="dnb-legend-row dnb-legend-row--bad"><span class="dnb-legend-tag">Block</span><span>💔 🌧️ ⚡ 💭 🤐</span></div>
+        </div>
+        <button class="btn btn-primary" id="dnbStartBtn" type="button">Protect Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SWEET GAMES COMPLETE ===================== -->
+  <section id="screen-sweet-games-complete" class="screen sgc-screen">
+    <div class="sgc-particles" id="sgcParticles"></div>
+    <div class="sgc-content" id="sgcContent">
+      <div class="sgc-badge" id="sgcBadge"></div>
+      <div class="sgc-line" id="sgcLine"></div>
+      <div class="sgc-actions" id="sgcActions">
+        <button class="btn btn-primary" id="sgcPlayAgainBtn" type="button">Play Again</button>
+        <button class="btn btn-ghost" id="sgcHomeBtn" type="button">Back to Our World</button>
+      </div>
+    </div>
+    <p class="sgc-tap-hint">Tap anywhere to continue</p>
+  </section>
+
+  <!-- ===================== OUR STORY ===================== -->
+  <section id="screen-story" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Our Story</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="story-scroll" id="storyScroll"></div>
+  </section>
+
+  <!-- ===================== MEMORIES ===================== -->
+  <section id="screen-memories" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Our Memories</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="memories-grid" id="memoriesGrid"></div>
+    <div class="modal-overlay" id="memoryDetailOverlay">
+      <div class="modal-card modal-card--memory" id="memoryDetailCard"></div>
+    </div>
+  </section>
+
+  <!-- ===================== WARDROBE ===================== -->
+  <section id="screen-wardrobe" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Wardrobe</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="wardrobe-layout">
+      <div class="wardrobe-preview" id="wardrobePreview"></div>
+      <div class="wardrobe-controls">
+        <div class="wardrobe-tabs" id="wardrobeCharTabs">
+          <button class="wardrobe-tab active" data-char="male" type="button">His</button>
+          <button class="wardrobe-tab" data-char="female" type="button">Hers</button>
+        </div>
+        <div class="wardrobe-slots" id="wardrobeSlots"></div>
+        <div class="wardrobe-items" id="wardrobeItems"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REWARDS ===================== -->
+  <section id="screen-rewards" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Rewards</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="rewards-grid" id="rewardsGrid"></div>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section id="screen-settings" class="screen">
+    <div class="subscreen-header">
+      <button class="btn-back" data-nav="home" type="button">&#8592;</button>
+      <h2>Settings</h2>
+      <span class="header-spacer"></span>
+    </div>
+    <div class="settings-list">
+      <div class="settings-row">
+        <span>Sound Effects</span>
+        <label class="switch"><input type="checkbox" id="settingSfx" /><span class="switch-slider"></span></label>
+      </div>
+      <div class="settings-row settings-row--slider">
+        <span>Sound Volume</span>
+        <input type="range" id="settingVolume" min="0" max="1" step="0.05" />
+      </div>
+      <div class="settings-row">
+        <span>Who leads the run</span>
+        <span class="settings-value" id="settingLead">...</span>
+      </div>
+      <button class="btn btn-ghost settings-danger" id="settingResetBtn" type="button">Reset Progress</button>
+      <p class="settings-footnote">Made with love, for Nadia. &#10084;</p>
+    </div>
+  </section>
+
+  <!-- ===================== TOAST / CELEBRATION LAYER ===================== -->
+  <div class="celebration-layer" id="celebrationLayer"></div>
+  <div class="particle-layer" id="particleLayer"></div>
+
+</div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/utils/BufferGeometryUtils.js"></script>
+<script src="js/vendor/loaders/GLTFLoader.js"></script>
+<script src="js/vendor/utils/SkeletonUtils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/messages.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/wardrobe.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/match3.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/memories.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/minigames.js"></script>
+<script src="js/heartdodge.js"></script>
+<script src="js/keeptheflame.js"></script>
+<script src="js/escapemaze.js"></script>
+<script src="js/findhearts.js"></script>
+<script src="js/luckycard.js"></script>
+<script src="js/defusebomb.js"></script>
+<script src="js/startagain.js"></script>
+<script src="js/dontbreak.js"></script>
+<script src="js/love/nadia-messages.js"></script>
+<script src="js/love/nadia.js"></script>
+<script src="js/love/loveart.js"></script>
+<script src="js/love/lovekit.js"></script>
+<script src="js/love/games/lovehunt.js"></script>
+<script src="js/love/games/distance.js"></script>
+<script src="js/love/games/secretroom.js"></script>
+<script src="js/love/lovehub.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Heartstride - Responsive Rules
+   ========================================================================== */
+
+/* Small phones */
+@media (max-width: 360px){
+  .home-title{ font-size: 1.7rem; }
+  .nav-tile{ font-size:.64rem; padding: 10px 4px; }
+  .nav-tile-icon{ font-size:1.15rem; }
+  .level-grid{ grid-template-columns: repeat(4,1fr); gap:8px; }
+  .memories-grid, .rewards-grid{ grid-template-columns: repeat(2,1fr); gap:10px; }
+}
+
+/* Tablets */
+@media (min-width: 600px){
+  .home-title{ font-size: 2.6rem; }
+  .home-nav{ max-width: 520px; margin: 0 auto; }
+  .level-grid{ grid-template-columns: repeat(5,1fr); max-width: 640px; }
+  .memories-grid, .rewards-grid{ grid-template-columns: repeat(3,1fr); max-width: 680px; }
+  .world-grid{ max-width: 640px; }
+  .story-scroll{ max-width: 640px; }
+  .wardrobe-layout{ flex-direction:row; gap:20px; align-items:flex-start; max-width:720px; margin:0 auto; width:100%; }
+  .wardrobe-preview{ width: 42%; height: 340px; margin-bottom:0; }
+  .wardrobe-controls{ flex:1; }
+  .modal-card{ max-width: 420px; }
+}
+
+/* Desktop / large screens: center the phone-like game frame */
+@media (min-width: 900px){
+  html, body{ background: #0c0414; }
+  #app{
+    max-width: 480px; height: 100%; max-height: 900px;
+    margin: 0 auto; top:50%; transform: translateY(-50%); position:relative;
+    box-shadow: 0 30px 90px rgba(0,0,0,.6);
+    border-radius: 34px; overflow:hidden;
+  }
+  body{ display:flex; align-items:center; justify-content:center; }
+}
+
+/* Landscape phones - runner and match3 need full space */
+@media (max-height: 480px) and (orientation: landscape){
+  .home-nav{ grid-template-columns: repeat(8,1fr); }
+  .nav-tile--primary{ grid-column: span 8; }
+  .home-stage{ min-height: 120px; }
+  .m3-topbar, .m3-score-row{ padding-top:4px; padding-bottom:2px; }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Notch / safe area extra */
+@supports (padding: max(0px)){
+  .run-hud{ padding-top: max(12px, var(--safe-top)); }
+}

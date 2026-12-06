@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Heartstride - Animation Keyframes
+   ========================================================================== */
+
+@keyframes screenEnter{
+  from{ opacity:0; transform: translateY(14px) scale(.99); }
+  to{ opacity:1; transform: translateY(0) scale(1); }
+}
+@keyframes screenLeave{
+  from{ opacity:1; transform: translateY(0); }
+  to{ opacity:0; transform: translateY(-10px); }
+}
+
+@keyframes heartPulse{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.14); }
+}
+
+@keyframes driftClouds{
+  from{ background-position: 0 0; }
+  to{ background-position: 600px 0; }
+}
+
+@keyframes floatUp{
+  from{ transform: translateY(0) scale(1); opacity:1; }
+  to{ transform: translateY(-140px) scale(.6); opacity:0; }
+}
+
+@keyframes sparkleTwinkle{
+  0%,100%{ opacity:.15; transform: scale(.8); }
+  50%{ opacity:1; transform: scale(1.15); }
+}
+
+@keyframes bobIdle{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-6px) rotate(-1deg); }
+}
+@keyframes bobIdleAlt{
+  0%,100%{ transform: translateY(-2px) rotate(0deg); }
+  50%{ transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes handReach{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(var(--reach, 14px)); }
+}
+
+@keyframes fadeIn{
+  from{ opacity:0; } to{ opacity:1; }
+}
+@keyframes fadeInUp{
+  from{ opacity:0; transform: translateY(16px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+@keyframes fadeOut{
+  from{ opacity:1; } to{ opacity:0; }
+}
+
+@keyframes popIn{
+  0%{ transform: scale(.5); opacity:0; }
+  70%{ transform: scale(1.08); opacity:1; }
+  100%{ transform: scale(1); }
+}
+
+@keyframes shakeSmall{
+  0%,100%{ transform: translateX(0); }
+  20%{ transform: translateX(-6px); }
+  40%{ transform: translateX(6px); }
+  60%{ transform: translateX(-4px); }
+  80%{ transform: translateX(4px); }
+}
+
+@keyframes ripplePulse{
+  0%{ box-shadow: 0 0 0 0 rgba(255,93,143,.5); }
+  100%{ box-shadow: 0 0 0 18px rgba(255,93,143,0); }
+}
+
+@keyframes confettiFall{
+  0%{ transform: translateY(-10vh) rotate(0deg); opacity:1; }
+  100%{ transform: translateY(110vh) rotate(540deg); opacity:0; }
+}
+
+@keyframes bannerSlide{
+  0%{ transform: translateY(-30px) scale(.9); opacity:0; }
+  15%{ transform: translateY(0) scale(1); opacity:1; }
+  85%{ transform: translateY(0) scale(1); opacity:1; }
+  100%{ transform: translateY(-20px) scale(.95); opacity:0; }
+}
+
+@keyframes glowPulse{
+  0%,100%{ filter: drop-shadow(0 0 6px rgba(255,209,102,.5)); }
+  50%{ filter: drop-shadow(0 0 16px rgba(255,209,102,.9)); }
+}
+
+@keyframes spinSlow{
+  from{ transform: rotate(0deg); } to{ transform: rotate(360deg); }
+}
+
+@keyframes toastIn{
+  0%{ transform: translateY(20px); opacity:0; }
+  10%{ transform: translateY(0); opacity:1; }
+  90%{ transform: translateY(0); opacity:1; }
+  100%{ transform: translateY(-10px); opacity:0; }
+}
+
+@keyframes textReveal{
+  from{ opacity:0; filter: blur(4px); transform: translateY(6px); }
+  to{ opacity:1; filter: blur(0); transform: translateY(0); }
+}
+
+.anim-fadeIn{ animation: fadeIn .5s ease both; }
+.anim-fadeInUp{ animation: fadeInUp .5s cubic-bezier(.22,.9,.34,1) both; }
+.anim-pop{ animation: popIn .45s cubic-bezier(.34,1.56,.64,1) both; }
+.anim-shake{ animation: shakeSmall .45s ease; }

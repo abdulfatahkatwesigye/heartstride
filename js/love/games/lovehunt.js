@@ -151,7 +151,7 @@
       if (api.level > 3) spots.sort(function () { return r() - 0.5; });
       spots = spots.slice(0, clueCount(api.level));
       var idx = 0, misses = 0, hints = 0, found = [], ripples = [], hearts = [];
-      var radiusK = 0.15 - api.diff * 0.07; // fraction of the shorter photo side
+      var radiusK = 0.24 - api.diff * 0.07; // fraction of the shorter photo side
       var limit = timeLimit(api.level), left = limit, done = false, img = photo(P.img);
       var box = { x: 0, y: 0, w: 1, h: 1 };
       var card, cardTxt, cardKick, hintBtn;
@@ -195,8 +195,10 @@
       function tap(x, y) {
         if (done) return;
         var sp = spots[idx], p = toScreen(sp);
-        var rad = Math.max(24, Math.min(box.w, box.h) * radiusK * sp.r);
-        if (Math.hypot(x - p[0], y - p[1]) <= rad) {
+        var rad = Math.max(44, Math.min(box.w, box.h) * radiusK * Math.max(.6, sp.r));
+        var d = Math.hypot(x - p[0], y - p[1]);
+        if (d > rad && d <= rad * 1.8) { api.toast('So close. Look right around there'); ripples.push({ x: x, y: y, t: 0, miss: true }); api.sound('heart'); return; }
+        if (d <= rad) {
           found.push(sp);
           ripples.push({ s: sp, t: 0, ok: true });
           for (var i = 0; i < 14; i++) hearts.push({ x: p[0], y: p[1], vx: (Math.random() - .5) * 160, vy: -60 - Math.random() * 140, l: 1.2 });
@@ -254,7 +256,7 @@
               c.beginPath(); c.arc(rp.x, rp.y, 10 + rp.t * 30, 0, 6.29); c.stroke();
               return;
             }
-            var p = toScreen(rp.s), rad = Math.max(24, base * rp.s.r);
+            var p = toScreen(rp.s), rad = Math.max(44, base * Math.max(.6, rp.s.r));
             if (rp.hint) {
               var a = Math.max(0, 1 - rp.t / 2.4);
               c.strokeStyle = 'rgba(255,111,145,' + a + ')'; c.lineWidth = 3;

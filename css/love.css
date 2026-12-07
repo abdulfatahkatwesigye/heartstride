@@ -333,3 +333,17 @@ html, body{ background:var(--page) !important; }
 .fr-b{ width:52px; height:46px; border-radius:14px; border:2px solid var(--ink); background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer; touch-action:manipulation; }
 .fr-b:active{ background:var(--ink); color:#fff; }
 .fr-undo{ width:auto; padding:0 12px; height:40px; border-width:1.5px; border-color:var(--line); font:600 13px var(--body); color:var(--ink2); }
+
+/* ---------------- her photos ---------------- */
+.nl-letter-head{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+.nl-letter-head .nl-letter-kicker{ margin:0; }
+.nl-letter-photo{ flex:none; width:68px; height:68px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 3px #fff, 0 0 0 5px var(--rose), 0 10px 24px rgba(150,25,70,.25); }
+.nl-letter-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+.nl-letter-photo img.p-her2{ object-position:62% 18%; }
+.nl-letter-photo img.p-her3{ object-position:50% 30%; }
+.ks-faces{ display:flex; justify-content:center; padding:6px 16px 18px; }
+.ks-faces span{ width:64px; height:64px; border-radius:50%; overflow:hidden; margin-left:-12px; box-shadow:0 0 0 3px var(--page), 0 8px 18px rgba(150,25,70,.2); animation:rise .6s ease both; }
+.ks-faces span:first-child{ margin-left:0; }
+.ks-faces span:nth-child(2){ animation-delay:.08s; } .ks-faces span:nth-child(3){ animation-delay:.16s; } .ks-faces span:nth-child(4){ animation-delay:.24s; }
+.ks-faces img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+.ks-faces img.p-her2{ object-position:62% 18%; }

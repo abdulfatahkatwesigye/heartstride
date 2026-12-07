@@ -109,7 +109,9 @@
       '<div class="subscreen-header">' +
         '<button class="btn-back" data-nav="home" type="button">&#8592;</button>' +
         '<h2>Keepsakes</h2><span class="header-spacer"></span>' +
-      '</div><div class="ks-list"></div>';
+      '</div>' +
+      '<div class="ks-faces" aria-hidden="true">' + ['her1.jpg', 'her2.webp', 'her3.webp', 'her4.jpg'].map(function (f) { return '<span><img src="assets/images/her/' + f + '" alt="" loading="lazy" class="p-' + f.split('.')[0] + '"></span>'; }).join('') + '</div>' +
+      '<div class="ks-list"></div>';
     (document.getElementById('app') || document.body).appendChild(s);
     global.HSRouter.register('keepsakes', s, function () { global.NadiaLove.renderKeepsakes(s.querySelector('.ks-list')); });
   }

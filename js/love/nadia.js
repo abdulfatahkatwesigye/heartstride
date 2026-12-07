@@ -92,7 +92,7 @@
       '<div class="nl-letter" role="dialog" aria-modal="true">' +
         '<canvas class="nl-letter-sky"></canvas>' +
         '<div class="nl-letter-paper">' +
-          '<p class="nl-letter-kicker">A heartfelt surprise</p>' +
+          '<div class="nl-letter-head"><div class="nl-letter-photo"><img alt="Nadia" decoding="async"></div><p class="nl-letter-kicker">A heartfelt surprise</p></div>' +
           '<h2 class="nl-letter-title"></h2>' +
           '<div class="nl-letter-body"></div>' +
           '<div class="nl-letter-actions"><button class="nl-btn nl-letter-keep" type="button">Keep this &#9825;</button><button class="nl-btn nl-btn--ghost nl-letter-close" type="button">Close</button></div>' +
@@ -145,6 +145,7 @@
     void bar.offsetWidth;
     var c = { msg: msg, remaining: dur, started: Date.now(), held: false, timer: null };
     current[kind] = c;
+    if (kind === 'special') { pauseActiveGame(); global.HSBus && global.HSBus.emit('love:letterOpen'); }
     run(kind);
     if (global.AudioSys) try { global.AudioSys.play(kind === 'little' ? 'heart' : 'unlock'); } catch (e) {}
   }
@@ -188,6 +189,7 @@
     if (c) clearTimeout(c.timer);
     var el = kind === 'little' ? littleEl : specialEl;
     el.classList.remove('show', 'held');
+    if (kind === 'special' && c) global.HSBus && global.HSBus.emit('love:letterClose');
     current[kind] = null;
     var q = kind === 'little' ? littleQueue : specialQueue;
     if (q.length) setTimeout(function () { showTimed(kind, q.shift()); }, 900);
@@ -199,6 +201,10 @@
     if (letterEl.classList.contains('show')) { letterQueue.push(msg); return; }
     letterEl._msg = msg;
     letterEl.querySelector('.nl-letter-title').textContent = msg.title || 'For you';
+    var HER = ['her1.jpg', 'her2.webp', 'her3.webp', 'her4.jpg'], hn = 0;
+    String(msg.id || '').split('').forEach(function (ch) { hn += ch.charCodeAt(0); });
+    var ph = letterEl.querySelector('.nl-letter-photo img'), pick = HER[hn % HER.length];
+    ph.src = 'assets/images/her/' + pick; ph.className = 'p-' + pick.split('.')[0];
     var body = letterEl.querySelector('.nl-letter-body');
     body.innerHTML = '';
     msg.text.split(/\n\n+/).forEach(function (p, i) {
@@ -215,7 +221,16 @@
     letterEl.classList.add('show');
     startSky(letterEl.querySelector('.nl-letter-sky'));
     if (global.AudioSys) try { global.AudioSys.play('unlock'); } catch (e) {}
+    pauseActiveGame();
     global.HSBus && global.HSBus.emit('love:letterOpen');
+  }
+
+  // the original games pause through their own pause buttons; LoveKit games pause on the bus event
+  function pauseActiveGame() {
+    var scr = document.querySelector('.screen.active');
+    if (!scr || scr.id === 'screen-lk-game') return;
+    var btn = scr.querySelector('#runPauseBtn, #m3ExitBtn, #ktfPauseBtn, #escPauseBtn, [id$="PauseBtn"]');
+    if (btn && btn.offsetParent !== null) try { btn.click(); } catch (e) {}
   }
   function closeLetter() {
     letterEl.classList.remove('show');

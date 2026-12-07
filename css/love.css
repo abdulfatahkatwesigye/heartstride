@@ -355,3 +355,12 @@ html, body{ background:var(--page) !important; }
 .me-b.on{ background:var(--ink); color:#fff; }
 .me-jump{ height:58px !important; min-width:128px; font-size:17px !important; touch-action:none; user-select:none; -webkit-user-select:none; }
 .lk-controls:has(.me-pad){ flex-direction:column; align-items:stretch; }
+
+/* ---------------- Our Dream Home ---------------- */
+.dh-row{ width:100%; display:flex; align-items:flex-end; gap:12px; }
+.dh-col{ flex:1; min-width:0; }
+.dh-sw{ display:flex; gap:8px; }
+.dh-swatch{ width:38px; height:38px; border-radius:50%; border:3px solid #fff; background:linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); box-shadow:0 0 0 1.5px var(--line); cursor:pointer; }
+.dh-swatch.sel{ box-shadow:0 0 0 2.5px var(--ink); }
+.dh-swatch.locked{ opacity:.35; filter:grayscale(.6); }
+.lk-controls:has(.dh-row){ flex-direction:column; align-items:stretch; }

@@ -347,3 +347,11 @@ html, body{ background:var(--page) !important; }
 .ks-faces span:nth-child(2){ animation-delay:.08s; } .ks-faces span:nth-child(3){ animation-delay:.16s; } .ks-faces span:nth-child(4){ animation-delay:.24s; }
 .ks-faces img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
 .ks-faces img.p-her2{ object-position:62% 18%; }
+
+/* ---------------- Midnight Escape pad ---------------- */
+.me-pad{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.me-lr{ display:flex; gap:10px; }
+.me-b{ width:64px; height:58px; border-radius:18px; user-select:none; -webkit-user-select:none; touch-action:none; }
+.me-b.on{ background:var(--ink); color:#fff; }
+.me-jump{ height:58px !important; min-width:128px; font-size:17px !important; touch-action:none; user-select:none; -webkit-user-select:none; }
+.lk-controls:has(.me-pad){ flex-direction:column; align-items:stretch; }

@@ -45,14 +45,14 @@
   // Heart identities. Side 0 = left (yours), side 1 = right (mine).
   var HEARTS = [
     { name: 'You', owner: 'Your heart', light: '#ffd0df', base: '#ff5d8f', dark: '#c2185b', glow: '#ff5d8f', ring: '#ff8fb1' },
-    { name: 'Me', owner: 'My heart', light: '#fff4d1', base: '#ffd166', dark: '#a883ff', glow: '#ffd166', ring: '#e7c7ff' }
+    { name: 'Me', owner: 'My heart', light: '#fff4d1', base: '#ff9e6d', dark: '#a883ff', glow: '#ff9e6d', ring: '#e7c7ff' }
   ];
 
   var POSITIVE_TYPES = [
     { id: 'love', label: 'Love', glyph: '❤️', color: '#ff5d8f', heal: 7 },
     { id: 'communication', label: 'Communication', glyph: '💬', color: '#7fd4ff', heal: 5 },
     { id: 'understanding', label: 'Understanding', glyph: '🤝', color: '#ffb199', heal: 6 },
-    { id: 'laughter', label: 'Laughter', glyph: '😂', color: '#ffd166', heal: 4, bonus: 6 },
+    { id: 'laughter', label: 'Laughter', glyph: '😂', color: '#ff9e6d', heal: 4, bonus: 6 },
     { id: 'trust', label: 'Trust', glyph: '✨', color: '#c9a7ff', heal: 7 },
     { id: 'patience', label: 'Patience', glyph: '🌱', color: '#8fe3a8', heal: 5 }
   ];
@@ -70,7 +70,7 @@
   var ABILITIES = [
     { id: 'shield', label: 'Shield', icon: '🛡️', color: '#c9a7ff', duration: 4, cooldown: 14, key: '1', desc: 'Nothing gets through to either of us.' },
     { id: 'slowMotion', label: 'Slow', icon: '🐢', color: '#7fd4ff', duration: 5, cooldown: 14, key: '2', desc: 'Everything slows down.' },
-    { id: 'clearScreen', label: 'Clear', icon: '🌈', color: '#ffd166', duration: 0, cooldown: 18, key: '3', desc: 'Every worry on screen, gone.' },
+    { id: 'clearScreen', label: 'Clear', icon: '🌈', color: '#ff9e6d', duration: 0, cooldown: 18, key: '3', desc: 'Every worry on screen, gone.' },
     { id: 'heal', label: 'Heal', icon: '💗', color: '#ff5d8f', duration: 0, cooldown: 14, key: '4', desc: 'The weaker heart gets its strength back.' }
   ];
   var ABILITY_BY_ID = {};
@@ -731,7 +731,7 @@
         var ob = G.objects[i];
         if (ob.kind === 'neg') {
           spawnBurst(ob.x, ob.y, ob.def.rim, 6, 'shard');
-          spawnBurst(ob.x, ob.y, '#ffd166', 3, 'spark');
+          spawnBurst(ob.x, ob.y, '#ff9e6d', 3, 'spark');
           G.objects.splice(i, 1);
           n++;
         }
@@ -1115,7 +1115,7 @@
     ctx.setLineDash([]);
     if (G.shieldPulse > 0) {
       ctx.globalAlpha = G.shieldPulse / 0.22;
-      ctx.strokeStyle = '#ffd166';
+      ctx.strokeStyle = '#ff9e6d';
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(G.sx, G.sy, r * 1.15, 0, Math.PI * 2); ctx.stroke();
       ctx.globalAlpha = 1;

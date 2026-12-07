@@ -40,13 +40,13 @@
   var bokehSprites = null;
 
   var GAME_KEY = 'escapeMaze';
-  var MAX_LEVEL = 7;
+  var MAX_LEVEL = 15;
   var MOVE_TIME = 0.12;
   var HIT_LEEWAY = 3;
   var HIT_RADIUS = 0.62; // in cell units; lattice corridors that aren't joined are >= 1 cell apart, so no hits through walls
 
   var C = {
-    rose: '#ff5d8f', roseDeep: '#e8447a', peach: '#ffb199', gold: '#ffd166', cream: '#fff6ef',
+    rose: '#ff5d8f', roseDeep: '#e8447a', peach: '#ffb199', gold: '#ff9e6d', cream: '#fff6ef',
     lilac: '#c9a7ff', sky: '#7fd4ff', plum: '#3a1550', deep: '#1c0b2e', deep2: '#2a0f3f', slate: '#5c4a68'
   };
   var KEY_COLORS = [C.sky, C.lilac, C.peach];
@@ -62,7 +62,15 @@
     { cols: 9, rows: 9, gates: 1, hazards: 1, hazardLen: 3, hazardSpeed: 1.1, checkpoints: 0, timer: 0, loops: 0, falsePaths: 0 },
     { cols: 11, rows: 9, gates: 2, hazards: 1, hazardLen: 4, hazardSpeed: 1.2, checkpoints: 1, timer: 0, loops: 0, falsePaths: 0 },
     { cols: 11, rows: 11, gates: 2, hazards: 2, hazardLen: 3, hazardSpeed: 1.3, checkpoints: 1, timer: 75, loops: 1, falsePaths: 0 },
-    { cols: 13, rows: 11, gates: 3, hazards: 2, hazardLen: 4, hazardSpeed: 1.35, checkpoints: 2, timer: 90, loops: 3, falsePaths: 2 }
+    { cols: 13, rows: 11, gates: 3, hazards: 2, hazardLen: 4, hazardSpeed: 1.35, checkpoints: 2, timer: 90, loops: 3, falsePaths: 2 },
+    { cols: 13, rows: 11, gates: 2, hazards: 2, hazardLen: 4, hazardSpeed: 1.35, checkpoints: 2, timer: 0, loops: 3, falsePaths: 2, secrets: 1 },
+    { cols: 13, rows: 13, gates: 2, hazards: 3, hazardLen: 4, hazardSpeed: 1.4, checkpoints: 2, timer: 0, loops: 3, falsePaths: 2, secrets: 1 },
+    { cols: 13, rows: 13, gates: 3, hazards: 3, hazardLen: 5, hazardSpeed: 1.45, checkpoints: 2, timer: 120, loops: 4, falsePaths: 3, secrets: 2 },
+    { cols: 15, rows: 13, gates: 3, hazards: 3, hazardLen: 4, hazardSpeed: 1.5, checkpoints: 2, timer: 0, loops: 4, falsePaths: 3, secrets: 2 },
+    { cols: 15, rows: 13, gates: 3, hazards: 4, hazardLen: 4, hazardSpeed: 1.5, checkpoints: 2, timer: 140, loops: 4, falsePaths: 3, secrets: 2 },
+    { cols: 15, rows: 15, gates: 3, hazards: 4, hazardLen: 5, hazardSpeed: 1.55, checkpoints: 2, timer: 0, loops: 5, falsePaths: 3, secrets: 2 },
+    { cols: 15, rows: 15, gates: 3, hazards: 5, hazardLen: 5, hazardSpeed: 1.6, checkpoints: 2, timer: 160, loops: 5, falsePaths: 4, secrets: 3 },
+    { cols: 15, rows: 15, gates: 3, hazards: 5, hazardLen: 5, hazardSpeed: 1.65, checkpoints: 2, timer: 180, loops: 5, falsePaths: 4, secrets: 3 }
   ];
 
   // ---- Copy (kept short, warm, calm) ----
@@ -73,7 +81,15 @@
   var FLAVOR = {
     5: "A bigger one. There's a checkpoint halfway if you need a breather.",
     6: "There's a gentle clock this time. Running out only sends you back a little.",
-    7: "The last maze. Take it one turn at a time."
+    7: "Three keys this time. Take it one turn at a time.",
+    8: "Some walls are not really walls. Look for a soft shimmer.",
+    9: "More clouds drifting about. Watch, then slip past.",
+    10: "Two hidden passages, and a clock. You have got this.",
+    11: "A wide one. The checkpoints will keep you safe.",
+    12: "Four little clouds now. Patience wins.",
+    13: "Almost at the heart of it all.",
+    14: "Three secret walls. The shimmer is your friend.",
+    15: "The last maze. Every turn has led to this."
   };
   var LEVEL_HINTS = {
     3: 'Find the key first. The gate will wait for you.',
@@ -87,6 +103,14 @@
     "Didn't let that little cloud slow you down.",
     'Checkpoints help. So does a bit of patience.',
     'You beat the clock, and you stayed calm doing it.',
+    'Three keys, three gates. Beautifully done.',
+    'You found the hidden way through.',
+    'Clouds and all, you made it.',
+    'Two secrets and a clock. Nothing stops you.',
+    'A big one, and you never gave up.',
+    'Four clouds, zero worries.',
+    'So close to the heart of it now.',
+    'Every secret wall, found.',
     'Every maze, every turn. All of it, found.'
   ];
 
@@ -405,6 +429,23 @@
     return segs;
   }
 
+  function addSecrets(M, count) {
+    M.secrets = []; M.secretAt = {};
+    var tries = 0;
+    while (M.secrets.length < count && tries++ < 400) {
+      var x = rand(M.cols), y = rand(M.rows), horiz = Math.random() < .5;
+      var nx = x + (horiz ? 1 : 0), ny = y + (horiz ? 0 : 1);
+      if (nx >= M.cols || ny >= M.rows) continue;
+      var tile = horiz ? (2 * y + 1) * M.tw + (2 * x + 2) : (2 * y + 2) * M.tw + (2 * x + 1);
+      if (M.tiles[tile] || M.secretAt[tile] != null) continue;
+      var a = y * M.cols + x, b = ny * M.cols + nx;
+      if (M.comp && M.comp[a] !== M.comp[b]) continue;
+      M.tiles[tile] = 1;
+      M.secretAt[tile] = M.secrets.length;
+      M.secrets.push({ tile: tile, x: x, y: y, horiz: horiz, found: false });
+    }
+  }
+
   function buildMaze(cfg, portrait, strict) {
     var cols = cfg.cols, rows = cfg.rows;
     if ((portrait && cols > rows) || (!portrait && rows > cols)) { var sw = cols; cols = rows; rows = sw; }
@@ -437,6 +478,7 @@
     if (strict && M.checkpoints.length < (cfg.checkpoints || 0)) return null;
     if (!placeHazards(M, M.solution, cfg) && strict) return null;
     M.segs = buildWallSegments(M);
+    addSecrets(M, cfg.secrets || 0);
     return M;
   }
 
@@ -627,7 +669,7 @@
     roundRectPath(c, px, py, pw, ph, rad);
     c.clip();
     var ig = c.createRadialGradient(px + pw * 0.5, py + ph * 0.1, 10, px + pw * 0.5, py + ph * 0.1, Math.max(pw, ph) * 0.9);
-    ig.addColorStop(0, 'rgba(255,209,102,0.10)');
+    ig.addColorStop(0, 'rgba(255,158,109,0.10)');
     ig.addColorStop(0.5, 'rgba(201,167,255,0.05)');
     ig.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = ig;
@@ -835,6 +877,8 @@
       if (G.keysHeld > 0) openGate(M.gates[gi]);
       else { rattleGate(M.gates[gi]); G.bump = { dx: d.dx, dy: d.dy, t: 0 }; G.queue = []; return false; }
     }
+    var si = M.secretAt ? M.secretAt[tile] : null;
+    if (si != null && !M.secrets[si].found) { M.secrets[si].found = true; sfx('unlock'); runToast('A hidden passage. Clever you.'); }
     G.prevRoom = G.py * M.cols + G.px;
     G.move = { fx: G.px, fy: G.py, tx: nx, ty: ny, t: 0, dur: MOVE_TIME, dx: d.dx, dy: d.dy, kind: 'step' };
     G.px = nx; G.py = ny;
@@ -1003,7 +1047,7 @@
       later(function () {
         sfx('special');
         if (global.Animations) {
-          Animations.celebrate('You made it through', 'All seven mazes, every single turn.', { confetti: false, sound: 'heart', duration: 2400 });
+          Animations.celebrate('You made it through', 'All fifteen mazes, every single turn.', { confetti: false, sound: 'heart', duration: 2400 });
           Animations.confettiBurst(28);
         }
       }, 400);
@@ -1220,6 +1264,7 @@
 
     drawBokeh(t);
     if (boardCache) ctx.drawImage(boardCache, 0, 0, cssW, cssH);
+    drawSecrets(t);
     drawTrail();
     drawStartAndCheckpoints(t);
     drawHazardTracks();
@@ -1243,6 +1288,31 @@
       ctx.fillStyle = 'rgba(255,93,143,' + (G.flash / 0.3 * 0.16) + ')';
       ctx.fillRect(0, 0, cssW, cssH);
     }
+  }
+
+  function drawSecrets(t) {
+    var M = G.M, cell = L.cell;
+    if (!M.secrets) return;
+    M.secrets.forEach(function (sc, i) {
+      var x1, y1, x2, y2;
+      if (sc.horiz) { x1 = x2 = L.ox + (sc.x + 1) * cell; y1 = L.oy + sc.y * cell + cell * .18; y2 = L.oy + (sc.y + 1) * cell - cell * .18; }
+      else { y1 = y2 = L.oy + (sc.y + 1) * cell; x1 = L.ox + sc.x * cell + cell * .18; x2 = L.ox + (sc.x + 1) * cell - cell * .18; }
+      ctx.save();
+      if (sc.found) {
+        ctx.strokeStyle = 'rgba(52,18,76,1)'; ctx.lineWidth = L.wall + 3; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,111,145,.55)'; ctx.lineWidth = 2; ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      } else {
+        var a = .18 + .22 * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.7));
+        for (var k = 0; k < 3; k++) {
+          var f = (k + .5) / 3, px = x1 + (x2 - x1) * f, py = y1 + (y2 - y1) * f;
+          ctx.fillStyle = 'rgba(255,220,230,' + a + ')';
+          ctx.beginPath(); ctx.arc(px, py, Math.max(1.4, cell * .06), 0, 6.29); ctx.fill();
+        }
+      }
+      ctx.restore();
+    });
   }
 
   function drawBokeh(t) {
@@ -1288,8 +1358,8 @@
       ctx.save();
       if (cp.reached) {
         var glow = ctx.createRadialGradient(x, y, 0, x, y, cell * 0.6);
-        glow.addColorStop(0, 'rgba(255,209,102,' + (0.35 + 0.1 * Math.sin(t * 3)) + ')');
-        glow.addColorStop(1, 'rgba(255,209,102,0)');
+        glow.addColorStop(0, 'rgba(255,158,109,' + (0.35 + 0.1 * Math.sin(t * 3)) + ')');
+        glow.addColorStop(1, 'rgba(255,158,109,0)');
         ctx.fillStyle = glow;
         ctx.beginPath(); ctx.arc(x, y, cell * 0.6, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = C.gold;
@@ -1420,7 +1490,7 @@
     var pulse = 1 + 0.08 * Math.sin(t * 2.6);
     ctx.save();
     var halo = ctx.createRadialGradient(x, y, cell * 0.1, x, y, cell * 1.05 * pulse);
-    halo.addColorStop(0, 'rgba(255,209,102,0.55)');
+    halo.addColorStop(0, 'rgba(255,158,109,0.55)');
     halo.addColorStop(0.45, 'rgba(255,93,143,0.22)');
     halo.addColorStop(1, 'rgba(255,93,143,0)');
     ctx.fillStyle = halo;
@@ -1689,7 +1759,7 @@
     var blurb = $('escLevelsBlurb');
     if (blurb) {
       blurb.textContent = (s.levelsCompleted || 0) >= MAX_LEVEL
-        ? "You've found your way through all seven. Replay any you like."
+        ? "You've found your way through all fifteen. Replay any you like."
         : "Pick any maze you've reached. The next one opens when you finish.";
     }
   }
@@ -1722,7 +1792,7 @@
     var s = st();
     var final = sm.level === MAX_LEVEL;
     var hasNext = sm.level < MAX_LEVEL && sm.level + 1 <= (s.currentLevel || 1);
-    var title = final ? (sm.firstClear ? 'All seven, found.' : 'Through the last one, again.') : 'Level ' + sm.level + ' cleared';
+    var title = final ? (sm.firstClear ? 'All fifteen, found.' : 'Through the last one, again.') : 'Level ' + sm.level + ' cleared';
     card.innerHTML =
       '<div class="esc-result-icon">' + (final ? '💞' : '💖') + '</div>' +
       '<h3>' + title + '</h3>' +
@@ -1738,6 +1808,7 @@
       '<button class="btn btn-ghost" id="escResultLevelsBtn" type="button">Choose a Level</button>' +
       '<button class="btn btn-ghost" id="escBackBtn" type="button">Back to Sweet Games</button>';
     overlay('escResultOverlay', true);
+    if (window.NadiaLove) window.NadiaLove.moment(final && sm.firstClear ? 'chapterComplete' : 'levelComplete', { stars: 3, level: sm.level, levels: MAX_LEVEL, firstClear: sm.firstClear });
     var next = $('escNextBtn');
     if (next) next.onclick = function () { sfx('click'); overlay('escResultOverlay', false); launch(sm.level + 1); };
     $('escReplayBtn').onclick = function () { sfx('click'); overlay('escResultOverlay', false); launch(sm.level); };

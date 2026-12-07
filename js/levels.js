@@ -15,7 +15,7 @@
     { id: 'rose', color: '#e8447a' },
     { id: 'kiss', color: '#ff8fb3' },
     { id: 'diamond', color: '#7fd4ff' },
-    { id: 'star', color: '#ffd166' },
+    { id: 'star', color: '#ff9e6d' },
     { id: 'gem', color: '#c9a7ff' }
   ];
 
@@ -30,13 +30,13 @@
   ];
 
   var WORLDS = [
-    { id: 'first-road', name: 'The First Road', desc: 'A quiet stretch where it all begins.', sky: ['#3a1f52', '#ff9a76'], fog: '#4a2a5c', ground: '#5c3a6e', accent: '#ffd166', music: 'runner', obstacleTier: 1 },
+    { id: 'first-road', name: 'The First Road', desc: 'A quiet stretch where it all begins.', sky: ['#3a1f52', '#ff9a76'], fog: '#4a2a5c', ground: '#5c3a6e', accent: '#ff9e6d', music: 'runner', obstacleTier: 1 },
     { id: 'city-lights', name: 'The City', desc: 'Bright signs, busy streets, and us in the middle of it.', sky: ['#0f1c3f', '#4a3a7a'], fog: '#1a2550', ground: '#2a2050', accent: '#7fd4ff', music: 'runner', obstacleTier: 2 },
     { id: 'garden', name: 'The Garden', desc: 'Somewhere quieter, green, and a little slower.', sky: ['#1e3a2e', '#8fd18a'], fog: '#284a34', ground: '#2f5c3a', accent: '#ffb199', music: 'romance', obstacleTier: 2 },
-    { id: 'sunset-road', name: 'The Sunset Road', desc: 'Everything turns gold right about now.', sky: ['#3a1240', '#ff7a59'], fog: '#4a1f4a', ground: '#5c2a3e', accent: '#ffd166', music: 'romance', obstacleTier: 3 },
+    { id: 'sunset-road', name: 'The Sunset Road', desc: 'Everything turns gold right about now.', sky: ['#3a1240', '#ff7a59'], fog: '#4a1f4a', ground: '#5c2a3e', accent: '#ff9e6d', music: 'romance', obstacleTier: 3 },
     { id: 'rainy-evening', name: 'The Rainy Evening', desc: 'Not every day is sunny. We run anyway.', sky: ['#141b2e', '#3a4a68'], fog: '#1c2540', ground: '#20283f', accent: '#7fd4ff', music: 'runner', obstacleTier: 3 },
     { id: 'night-city', name: 'The Night City', desc: 'Neon, quiet streets, and your hand in mine.', sky: ['#0a0a1f', '#2a1550'], fog: '#140f30', ground: '#170f2c', accent: '#ff5d8f', music: 'runner', obstacleTier: 4 },
-    { id: 'dream-kingdom', name: 'The Dream Kingdom', desc: 'Where this story has been heading all along.', sky: ['#1a0e3a', '#7a4fb0'], fog: '#2a1550', ground: '#33184f', accent: '#ffd166', music: 'romance', obstacleTier: 4 }
+    { id: 'dream-kingdom', name: 'The Dream Kingdom', desc: 'Where this story has been heading all along.', sky: ['#1a0e3a', '#7a4fb0'], fog: '#2a1550', ground: '#33184f', accent: '#ff9e6d', music: 'romance', obstacleTier: 4 }
   ];
 
   var OBJECTIVE_LABELS = {

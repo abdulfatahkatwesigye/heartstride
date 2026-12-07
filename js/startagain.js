@@ -1059,7 +1059,7 @@
   // Particles (DOM, CSS-animated, scoped to the board fx layer)
   // ------------------------------------------------------------------
   var SPARK_GLYPHS = ['✦', '✧', '♥', '•'];
-  var SPARK_COLORS = ['#ffd166', '#fff6ef', '#ff5d8f', '#ffb199', '#c9a7ff'];
+  var SPARK_COLORS = ['#ff9e6d', '#fff6ef', '#ff5d8f', '#ffb199', '#c9a7ff'];
 
   function spawnSparks(x, y, count, spread, big) {
     if (!els.fx) return;

@@ -34,7 +34,7 @@
     { id: 'heartShield', label: 'Heart Shield', icon: '🛡️', color: '#c9a7ff', duration: 10, desc: 'One hit, forgiven.' },
     { id: 'loveMagnet', label: 'Love Magnet', icon: '🧲', color: '#ff9ad4', duration: 8, desc: 'Bonus hearts drift toward you.' },
     { id: 'slowMotion', label: 'Slow Motion', icon: '🐢', color: '#7fd4ff', duration: 6, desc: 'Everything slows down.' },
-    { id: 'doublePoints', label: 'Double Points', icon: '✨', color: '#ffd166', duration: 10, desc: 'Every second counts double.' },
+    { id: 'doublePoints', label: 'Double Points', icon: '✨', color: '#ff9e6d', duration: 10, desc: 'Every second counts double.' },
     { id: 'invincibility', label: 'Invincibility', icon: '💫', color: '#fff6ef', duration: 5, desc: 'Nothing can touch you.' },
     { id: 'heartBurst', label: 'Heart Burst', icon: '💥', color: '#ff5d8f', duration: 0, desc: 'Clears everything on screen.' }
   ];

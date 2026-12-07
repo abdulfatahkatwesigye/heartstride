@@ -149,7 +149,7 @@
     },
 
     sun: function (o) {
-      var r = o.r || 80, c = o.c || '#ffd166';
+      var r = o.r || 80, c = o.c || '#ff9e6d';
       return { w: r, h: r, parts: [
         P(-r * 0.7, -r * 0.7, r * 2.4, r * 2.4, 'border-radius:50%;background:radial-gradient(circle,' + hexA(c, 0.45) + ',' + hexA(c, 0) + ' 62%)', 'fh-anim-glow'),
         P(0, 0, r, r, 'border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffbe6,' + c + ' 60%,' + shadeColor(c, -0.1) + ');box-shadow:0 0 30px ' + hexA(c, 0.7))
@@ -168,7 +168,7 @@
     },
 
     star5: function (o) {
-      var w = o.w || 14, c = o.c || '#ffd166';
+      var w = o.w || 14, c = o.c || '#ff9e6d';
       return { w: w, h: w, parts: [P(0, 0, w, w, 'background:radial-gradient(circle at 50% 45%,#fffbe8,' + c + ' 70%);clip-path:' + STAR_CLIP)] };
     },
 
@@ -193,7 +193,7 @@
     },
 
     flower: function (o) {
-      var r = o.r || 32, n = o.n || 5, c = o.c || '#ff8fb1', st = o.stem || 0, cc = o.cc || '#ffd166', parts = [];
+      var r = o.r || 32, n = o.n || 5, c = o.c || '#ff8fb1', st = o.stem || 0, cc = o.cc || '#ff9e6d', parts = [];
       if (st) {
         parts.push(P(r / 2 - 1.5, r * 0.5, 3, st + r * 0.5, 'border-radius:2px;background:linear-gradient(90deg,#6fcf7f,#3a9a5c)'));
         parts.push(P(r / 2 + 1, r + st * 0.35, r * 0.45, r * 0.22, 'border-radius:0 100% 0 100%;background:linear-gradient(135deg,#9be3a4,#3fa66b);transform:rotate(-24deg);transform-origin:0 50%'));
@@ -303,7 +303,7 @@
 
     towel: function (o) {
       var w = o.w || 120, h = o.h || 58;
-      return { w: w, h: h, parts: [P(0, 0, w, h, 'border-radius:5px;background:repeating-linear-gradient(90deg,#ff8fb1 0 12px,#fff6ef 12px 20px,#ffd166 20px 26px,#fff6ef 26px 34px);box-shadow:0 5px 10px rgba(120,70,40,.14)')] };
+      return { w: w, h: h, parts: [P(0, 0, w, h, 'border-radius:5px;background:repeating-linear-gradient(90deg,#ff8fb1 0 12px,#fff6ef 12px 20px,#ff9e6d 20px 26px,#fff6ef 26px 34px);box-shadow:0 5px 10px rgba(120,70,40,.14)')] };
     },
 
     shell: function (o) {
@@ -336,7 +336,7 @@
 
     beachball: function (o) {
       var r = o.r || 44;
-      return { w: r, h: r, parts: [P(0, 0, r, r, 'border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 38%),conic-gradient(from 20deg,#ff5d8f 0 60deg,#fff6ef 0 120deg,#7fd4ff 0 180deg,#fff6ef 0 240deg,#ffd166 0 300deg,#fff6ef 0);box-shadow:0 5px 8px rgba(120,70,40,.18)')] };
+      return { w: r, h: r, parts: [P(0, 0, r, r, 'border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 38%),conic-gradient(from 20deg,#ff5d8f 0 60deg,#fff6ef 0 120deg,#7fd4ff 0 180deg,#fff6ef 0 240deg,#ff9e6d 0 300deg,#fff6ef 0);box-shadow:0 5px 8px rgba(120,70,40,.18)')] };
     },
 
     bucket: function (o) {
@@ -413,7 +413,7 @@
         P(0, 0, w, h, 'border-radius:4px;background:linear-gradient(90deg,' + shadeColor(wd, 0.1) + ',' + wd + ');box-shadow:0 6px 12px rgba(90,40,50,.2)'),
         P(5, 5, w - 10, h - 10, 'background:' + shadeColor(wd, -0.35))
       ];
-      var cols = ['#ff8fb1', '#c9a7ff', '#7fd4ff', '#ffd166', '#ff9f6b', '#9be3b0'];
+      var cols = ['#ff8fb1', '#c9a7ff', '#7fd4ff', '#ff9e6d', '#ff9f6b', '#9be3b0'];
       function books(x0, x1, bottom, maxH, seed) {
         var x = x0, i = seed;
         while (true) {
@@ -495,7 +495,7 @@
       return { w: w, h: h, parts: [
         P(0, h * 0.66, w, h * 0.34, 'border-radius:2px;background:linear-gradient(180deg,#8fdcff,#5ab8e6);box-shadow:inset 0 -2px 0 #fff6ef'),
         P(w * 0.08, h * 0.33, w * 0.84, h * 0.34, 'border-radius:2px;background:linear-gradient(180deg,#ffa3bf,#ff7fa6);box-shadow:inset 0 -2px 0 #fff6ef'),
-        P(w * 0.02, 0, w * 0.88, h * 0.34, 'border-radius:2px;background:linear-gradient(180deg,#ffe08a,#ffc94d);box-shadow:inset 0 -2px 0 #fff6ef')
+        P(w * 0.02, 0, w * 0.88, h * 0.34, 'border-radius:2px;background:linear-gradient(180deg,#ffc2b0,#ff9e6d);box-shadow:inset 0 -2px 0 #fff6ef')
       ] };
     },
 
@@ -512,7 +512,7 @@
 
     bunting: function (o) {
       var w = o.w || 330, n = o.n || 9, skip = o.skip || [], parts = [wirePart(w)];
-      var cols = ['#ff5d8f', '#ffd166', '#c9a7ff', '#7fd4ff'];
+      var cols = ['#ff5d8f', '#ff9e6d', '#c9a7ff', '#7fd4ff'];
       for (var i = 0; i < n; i++) {
         if (skip.indexOf(i) !== -1) continue;
         var b = sagPoint(w, n, i), c = cols[i % cols.length];
@@ -585,7 +585,7 @@
         P(w * 0.14, h * 0.42, w * 0.72, 1.5, 'background:rgba(150,110,130,.35)'),
         P(w * 0.46, h * 0.58, w * 0.08, w * 0.08, 'border-radius:50%;background:#e0a63c'),
         P(w * 0.3, -h * 0.16, w * 0.24, h * 0.24, 'border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,177,153,.5))'),
-        P(w * 0.38, -h * 0.3, w * 0.08, h * 0.14, 'border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ffd166 45%,#ff8a5b);box-shadow:0 0 8px 2px rgba(255,190,90,.6)', 'fh-flame fh-flame--on')
+        P(w * 0.38, -h * 0.3, w * 0.08, h * 0.14, 'border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ff9e6d 45%,#ff8a5b);box-shadow:0 0 8px 2px rgba(255,190,90,.6)', 'fh-flame fh-flame--on')
       ] };
     },
 
@@ -599,7 +599,7 @@
         P(5, h - 29, 14, 4, 'border-radius:2px;background:#ff9ab8'),
         P(24, h - 20, 12, 14, 'border-radius:40% 40% 30% 30%;background:linear-gradient(90deg,#8fdcff,#4aa8dc)'),
         P(29, h - 34, 2, 14, 'background:#3fa66b'),
-        P(25, h - 40, 10, 10, 'border-radius:50%;background:' + ball('#ffd166')),
+        P(25, h - 40, 10, 10, 'border-radius:50%;background:' + ball('#ff9e6d')),
         P(38, h - 24, 6, 18, 'border-radius:1px;background:#c9a7ff;transform:rotate(12deg);transform-origin:0 100%')
       ] };
     },
@@ -657,9 +657,9 @@
       var w = o.w || 56, h = 30, parts = [], flameCls = o.unlit ? 'fh-flame' : 'fh-flame fh-flame--on';
       [0.2, 0.5, 0.8].forEach(function (f, i) {
         var x = w * f;
-        parts.push(P(x - 3, h * 0.4, 6, h * 0.6, 'border-radius:2px;background:repeating-linear-gradient(135deg,#fff6ef 0 3px,' + ['#ff8fb1', '#7fd4ff', '#ffd166'][i] + ' 3px 6px)'));
+        parts.push(P(x - 3, h * 0.4, 6, h * 0.6, 'border-radius:2px;background:repeating-linear-gradient(135deg,#fff6ef 0 3px,' + ['#ff8fb1', '#7fd4ff', '#ff9e6d'][i] + ' 3px 6px)'));
         parts.push(P(x - 0.5, h * 0.3, 1, h * 0.12, 'background:#5c4a68'));
-        parts.push(P(x - 4, h * 0.02, 8, h * 0.36, 'border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ffd166 45%,#ff8a5b);box-shadow:0 0 10px 3px rgba(255,190,90,.6)', flameCls));
+        parts.push(P(x - 4, h * 0.02, 8, h * 0.36, 'border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6d0,#ff9e6d 45%,#ff8a5b);box-shadow:0 0 10px 3px rgba(255,190,90,.6)', flameCls));
       });
       return { w: w, h: h, parts: parts };
     },
@@ -680,7 +680,7 @@
       var w = o.w || 38, h = w * 1.3, c = o.c || '#c9a7ff';
       return { w: w, h: h, parts: [
         P(0, h * 0.12, w, h * 0.88, 'background:repeating-linear-gradient(135deg,' + c + ' 0 6px,#fff6ef 6px 10px);clip-path:polygon(50% 0,100% 100%,0 100%)'),
-        P(w * 0.36, 0, w * 0.28, w * 0.28, 'border-radius:50%;background:' + ball('#ffd166'))
+        P(w * 0.36, 0, w * 0.28, w * 0.28, 'border-radius:50%;background:' + ball('#ff9e6d'))
       ] };
     }
   };
@@ -713,7 +713,7 @@
         { k: 'fence', x: 30, y: 61, o: { n: 6 }, z: 2 },
         { k: 'bush', x: 58, y: 63, o: { w: 84, dots: '#ffb3c6' }, z: 2 },
         { k: 'flower', x: 10, y: 76, o: { r: 30, stem: 26, c: '#ff9ab8' }, z: 3 },
-        { k: 'flower', x: 38, y: 79, o: { r: 34, stem: 30, c: '#ffd166', cc: '#ff8a5b' }, z: 3 },
+        { k: 'flower', x: 38, y: 79, o: { r: 34, stem: 30, c: '#ff9e6d', cc: '#ff8a5b' }, z: 3 },
         { k: 'flower', x: 74, y: 76, o: { r: 28, stem: 24, c: '#c9a7ff' }, z: 3 },
         { k: 'flower', x: 90, y: 86, o: { r: 32, stem: 26, c: '#fff6ef', n: 8 }, z: 3 },
         { k: 'flower', x: 24, y: 91, o: { r: 26, stem: 18, c: '#ffb199' }, z: 4 },
@@ -722,7 +722,7 @@
         { k: 'grass', x: 78, y: 96, z: 4 },
         { k: 'grass', x: 62, y: 81, o: { w: 34, h: 26 }, z: 3 },
         { k: 'butterfly', x: 50, y: 32, z: 6, anim: 'flutter' },
-        { k: 'butterfly', x: 30, y: 48, o: { w: 26, c: '#ffd166', c2: '#ffb199' }, z: 6, anim: 'flutter' }
+        { k: 'butterfly', x: 30, y: 48, o: { w: 26, c: '#ff9e6d', c2: '#ffb199' }, z: 6, anim: 'flutter' }
       ],
       hearts: [
         { id: 'a', x: 20, y: 22, s: 38 },
@@ -744,12 +744,12 @@
         { id: 'tree', k: 'tree', x: 16, y: 66, o: { w: 100, c: '#4a3380', trunk: '#2c1c48' }, z: 3 },
         { k: 'tree', x: 92, y: 72, o: { w: 76, c: '#40296e', trunk: '#2c1c48' }, z: 3 },
         { k: 'house', x: 66, y: 70, o: { w: 70 }, z: 3 },
-        { scatter: 'star5', n: 9, box: [5, 4, 95, 52], size: [10, 17], colors: ['#ffd166', '#fff6ef', '#ffe8a3'], z: 2, anim: 'twinkle' },
+        { scatter: 'star5', n: 9, box: [5, 4, 95, 52], size: [10, 17], colors: ['#ff9e6d', '#fff6ef', '#ffe8a3'], z: 2, anim: 'twinkle' },
         { scatter: 'sparkle4', n: 9, box: [5, 4, 95, 58], size: [12, 22], colors: ['#fff6ef', '#c9a7ff', '#ffe8a3'], z: 2, anim: 'twinkle' },
         { scatter: 'dot', n: 9, box: [6, 62, 94, 96], size: [4, 6], colors: ['#ffe27a'], glow: true, z: 4, anim: 'float' }
       ],
       hearts: [
-        { id: 'a', x: 24, y: 18, s: 30, c: '#ffd166' },
+        { id: 'a', x: 24, y: 18, s: 30, c: '#ff9e6d' },
         { id: 'b', x: 50, y: 40, s: 30, c: '#c9a7ff' },
         { id: 'c', a: 'tree', dx: 10, dy: -22, s: 30, c: '#ff7fa8', z: 4 },
         { id: 'd', x: 44, y: 88, s: 30, c: '#ff5d8f' }
@@ -809,11 +809,11 @@
         { scatter: 'petal', n: 10, box: [6, 42, 94, 96], size: [8, 12], colors: ['#ffb3c6', '#ff9ab8', '#fff0f6'], z: 2 },
         { id: 'fH', k: 'flower', x: 38, y: 62, o: { r: 50, stem: 34, c: '#ffb3d1', noCenter: true }, z: 3 },
         { k: 'flower', x: 58, y: 69, o: { r: 34, stem: 26, c: '#fff6ef', n: 8 }, z: 3 },
-        { k: 'flower', x: 86, y: 67, o: { r: 30, stem: 24, c: '#ffd166', cc: '#ff8a5b' }, z: 3 },
+        { k: 'flower', x: 86, y: 67, o: { r: 30, stem: 24, c: '#ff9e6d', cc: '#ff8a5b' }, z: 3 },
         { k: 'grass', x: 60, y: 80, z: 4 },
         { k: 'grass', x: 4, y: 80, z: 4 },
         { k: 'flower', x: 26, y: 84, o: { r: 32, stem: 24, c: '#ff8fb1' }, z: 4 },
-        { k: 'flower', x: 72, y: 91, o: { r: 30, stem: 20, c: '#ffd166', cc: '#ff8a5b' }, z: 4 },
+        { k: 'flower', x: 72, y: 91, o: { r: 30, stem: 20, c: '#ff9e6d', cc: '#ff8a5b' }, z: 4 },
         { k: 'flower', x: 8, y: 93, o: { r: 28, stem: 18, c: '#c9a7ff' }, z: 4 },
         { k: 'flower', x: 95, y: 95, o: { r: 26, stem: 16, c: '#fff6ef', n: 8 }, z: 4 },
         { k: 'mushroom', x: 46, y: 79, o: { w: 46 }, z: 5 },
@@ -831,7 +831,7 @@
         // Mostly behind the big bush - only its two top lobes peek over.
         { id: 'c', a: 'bushA', dx: -10, dy: -35, s: 20, z: 5 },
         // Hiding in plain sight as the centre of the big pink flower.
-        { id: 'd', a: 'fH', dx: 0, dy: -17, s: 22, c: '#ffd166', c2: '#e5a93d', camo: true, z: 4 },
+        { id: 'd', a: 'fH', dx: 0, dy: -17, s: 22, c: '#ff9e6d', c2: '#e5a93d', camo: true, z: 4 },
         // Mostly behind the berry bush - a sliver on its right side.
         { id: 'e', a: 'bushB', dx: 47, dy: 7, s: 18, z: 5 },
         { id: 'f', x: 86, y: 93, s: 18 }
@@ -855,7 +855,7 @@
         { id: 'rug', k: 'rug', x: 50, y: 87, o: { w: 250, h: 72 }, z: 1 },
         { id: 'sofa', k: 'sofa', x: 50, y: 63, o: { w: 230, c: '#b89cf0' }, z: 3 },
         { id: 'cush1', k: 'cushion', a: 'sofa', dx: -64, dy: -17, o: { w: 54, c: '#ff9ab8' }, z: 5 },
-        { id: 'cush2', k: 'cushion', a: 'sofa', dx: 0, dy: -17, o: { w: 56, c: '#ffd166', pat: 'stripes' }, z: 5 },
+        { id: 'cush2', k: 'cushion', a: 'sofa', dx: 0, dy: -17, o: { w: 56, c: '#ff9e6d', pat: 'stripes' }, z: 5 },
         { id: 'cush3', k: 'cushion', a: 'sofa', dx: 62, dy: -17, o: { w: 50, c: '#7fd4ff', pat: 'dots' }, z: 5 },
         { id: 'lamp', k: 'lamp', x: 9, y: 54, o: { h: 170 }, z: 4, trigger: 't1', msg: 'Oh. The light found something.' },
         { k: 'cat', x: 38, y: 84, o: { w: 80 }, z: 4 },
@@ -904,7 +904,7 @@
         // Peeking over the lilac pillow.
         { id: 'b', a: 'pil2', dx: 2, dy: -15, s: 20, z: 4 },
         // The clever one: it IS one of the fairy-light bulbs.
-        { id: 'c', a: 'lights', dx: LIGHTS_HEART.dx, dy: LIGHTS_HEART.dy, s: 18, c: '#ffe27a', c2: '#ffc94d', camo: true, glow: true, z: 4 },
+        { id: 'c', a: 'lights', dx: LIGHTS_HEART.dx, dy: LIGHTS_HEART.dy, s: 18, c: '#ffe27a', c2: '#ff9e6d', camo: true, glow: true, z: 4 },
         // A heart-shaped patch in the patchwork blanket.
         { id: 'd', a: 'bed', dx: -52, dy: 34, s: 24, c: '#ffc2d4', c2: '#f5a9c0', camo: true, z: 4 },
         // Chain: find this one in the window and its reflection appears in the mirror.
@@ -924,13 +924,13 @@
       items: [
         { k: 'bg', l: -10, t: 82, w: 120, h: 30, z: 0, css: 'background:linear-gradient(180deg,#f4bfa6,#e3a18a)' },
         { k: 'bg', l: -10, t: 81.4, w: 120, h: 1.4, z: 1, css: 'background:#fff6ef' },
-        { scatter: 'bit', n: 26, box: [4, 24, 96, 98], size: [5, 8], colors: ['#ff5d8f', '#ffd166', '#c9a7ff', '#7fd4ff', '#ff9f6b'], z: 1 },
+        { scatter: 'bit', n: 26, box: [4, 24, 96, 98], size: [5, 8], colors: ['#ff5d8f', '#ff9e6d', '#c9a7ff', '#7fd4ff', '#ff9f6b'], z: 1 },
         { id: 'bunt', k: 'bunting', x: 50, y: 4, o: { w: 340, n: 9, skip: [5] }, z: 3 },
         { id: 'banner', k: 'banner', x: 50, y: 17, o: { w: 190, h: 38 }, z: 2 },
         { k: 'streamer', x: 6, y: 14, o: { h: 96, c: '#7fd4ff' }, z: 2, anim: 'hang' },
         { k: 'streamer', x: 94, y: 14, o: { h: 90, c: '#ff9ab8' }, z: 2, anim: 'hang' },
         { k: 'balloon', x: 9, y: 36, o: { w: 40, c: '#ff9ab8', str: 70 }, z: 3, anim: 'bob' },
-        { k: 'balloon', x: 22, y: 40, o: { w: 36, c: '#ffd166', str: 60 }, z: 3, anim: 'bob' },
+        { k: 'balloon', x: 22, y: 40, o: { w: 36, c: '#ff9e6d', str: 60 }, z: 3, anim: 'bob' },
         { id: 'str1', k: 'balloon', x: 17, y: 31, o: { w: 30, str: 66, stringOnly: true }, z: 3 },
         { k: 'balloon', x: 92, y: 36, o: { w: 40, c: '#7fd4ff', str: 70 }, z: 3, anim: 'bob' },
         { k: 'balloon', x: 79, y: 40, o: { w: 36, c: '#c9a7ff', str: 60 }, z: 3, anim: 'bob' },
@@ -939,9 +939,9 @@
         { id: 'cake', k: 'cake', a: 'table', dx: 0, dy: -76, o: { w: 100 }, z: 5 },
         { id: 'candles', k: 'candles', a: 'cake', dx: 0, dy: -48, o: { w: 56, unlit: true }, z: 6, trigger: 't2', msg: 'Make a wish. Then look up.' },
         { id: 'gift1', k: 'gift', a: 'table', dx: 80, dy: -69, o: { w: 56, c: '#7fd4ff', rib: '#ff5d8f' }, z: 5, trigger: 't1', msg: 'A present, for you. Obviously.' },
-        { id: 'gift2', k: 'gift', a: 'table', dx: -92, dy: -71, o: { w: 60, c: '#c9a7ff', rib: '#ffd166' }, z: 6 },
+        { id: 'gift2', k: 'gift', a: 'table', dx: -92, dy: -71, o: { w: 60, c: '#c9a7ff', rib: '#ff9e6d' }, z: 6 },
         { id: 'hat', k: 'hat', a: 'table', dx: 130, dy: -67, o: { w: 38, c: '#c9a7ff' }, z: 7 },
-        { k: 'gift', x: 86, y: 92, o: { w: 48, c: '#ffd166', rib: '#e8447a' }, z: 6 }
+        { k: 'gift', x: 86, y: 92, o: { w: 48, c: '#ff9e6d', rib: '#e8447a' }, z: 6 }
       ],
       hearts: [
         // Chain: the heart balloon on the left brings its twin on the right.
@@ -951,7 +951,7 @@
         // A sliver behind the lilac gift.
         { id: 'd', a: 'gift2', dx: 32, dy: 8, s: 20, z: 5 },
         // Hanging in the bunting like one more pennant.
-        { id: 'e', a: 'bunt', dx: BUNT_HEART.dx, dy: BUNT_HEART.dy, s: 20, c: '#ffd166', c2: '#f0b640', camo: true, z: 4 },
+        { id: 'e', a: 'bunt', dx: BUNT_HEART.dx, dy: BUNT_HEART.dy, s: 20, c: '#ff9e6d', c2: '#f0b640', camo: true, z: 4 },
         // Sitting exactly where one of the tablecloth's polka dots should be.
         { id: 'f', a: 'table', dx: 65, dy: -4, s: 18, c: '#ff8fb1', c2: '#f27aa0', camo: true, z: 6 },
         // Half behind the party hat.
@@ -1121,7 +1121,7 @@
       }
     }
     if (a.petals) faller('petal', ['#ffb3c6', '#ff9ab8', '#fff0f6'], a.petals);
-    if (a.confetti) faller('bit', ['#ff5d8f', '#ffd166', '#c9a7ff', '#7fd4ff', '#ff9f6b'], a.confetti);
+    if (a.confetti) faller('bit', ['#ff5d8f', '#ff9e6d', '#c9a7ff', '#7fd4ff', '#ff9f6b'], a.confetti);
     for (i = 0; i < (a.motes || 0); i++) {
       var m = document.createElement('span');
       var ms = 2 + rnd() * 2.5;
@@ -1319,7 +1319,7 @@
     H.el.classList.add('found');
     AudioSys.play('collect');
     fx('fh-ring', H.x, H.y, '', 800);
-    burst(H.x, H.y, ['#ffd166', '#ff8fb1', '#fff6ef', '#c9a7ff'], 9);
+    burst(H.x, H.y, ['#ff9e6d', '#ff8fb1', '#fff6ef', '#c9a7ff'], 9);
     floatHearts(H.el);
     updateFoundHud();
     if (global.Animations) Animations.pulse(els.foundStat);
@@ -1347,7 +1347,7 @@
       H.hidden = false;
       H.el.classList.remove('fh-heart--hidden');
       fx('fh-reveal-ring', H.x, H.y, '', 3400);
-      burst(H.x, H.y, ['#fff6ef', '#ffd166', '#ff9ad4'], 10);
+      burst(H.x, H.y, ['#fff6ef', '#ff9e6d', '#ff9ad4'], 10);
       AudioSys.play('heart');
     };
     if (from) {
@@ -1370,7 +1370,7 @@
     T.used = true;
     T.el.classList.add('fh-used');
     AudioSys.play('special');
-    burst(T.x, T.y, ['#ffd166', '#fff6ef', '#ffb199'], 8);
+    burst(T.x, T.y, ['#ff9e6d', '#fff6ef', '#ffb199'], 8);
     if (T.def.msg) runToast(T.def.msg);
     G.heartList.forEach(function (H) {
       if (H.hidden && H.def.by === tid) later(function () { revealHeart(H.id, T); }, 380);

@@ -36,7 +36,7 @@
 .run-multiplier{
   background: linear-gradient(135deg, var(--c-gold), var(--c-rose));
   padding: 7px 14px; border-radius:999px; font-weight:800; font-size:.85rem;
-  color: #2a0a3d; box-shadow: 0 4px 12px rgba(255,209,102,.3);
+  color: #2a0a3d; box-shadow: 0 4px 12px rgba(255,158,109,.3);
   transition: transform .2s;
 }
 .run-multiplier.bump{ animation: popIn .3s ease both; }

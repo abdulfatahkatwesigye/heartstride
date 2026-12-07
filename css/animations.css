@@ -88,8 +88,8 @@
 }
 
 @keyframes glowPulse{
-  0%,100%{ filter: drop-shadow(0 0 6px rgba(255,209,102,.5)); }
-  50%{ filter: drop-shadow(0 0 16px rgba(255,209,102,.9)); }
+  0%,100%{ filter: drop-shadow(0 0 6px rgba(255,158,109,.5)); }
+  50%{ filter: drop-shadow(0 0 16px rgba(255,158,109,.9)); }
 }
 
 @keyframes spinSlow{

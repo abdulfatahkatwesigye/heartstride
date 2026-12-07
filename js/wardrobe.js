@@ -24,11 +24,11 @@
     // ---------------- MALE : shoes ----------------
     { id: 'm_shoes_basic', gender: 'male', slot: 'shoes', shape: 'sneaker', name: 'Classic Sneakers', color: '#eeeeee', cost: 0 },
     { id: 'm_shoes_boots', gender: 'male', slot: 'shoes', shape: 'boots', name: 'Trail Boots', color: '#5c4230', cost: 100 },
-    { id: 'm_shoes_gold', gender: 'male', slot: 'shoes', shape: 'sneaker', name: 'Golden Runners', color: '#ffd166', cost: 220 },
+    { id: 'm_shoes_gold', gender: 'male', slot: 'shoes', shape: 'sneaker', name: 'Golden Runners', color: '#ff9e6d', cost: 220 },
 
     // ---------------- MALE : accessory ----------------
     { id: 'm_acc_cap', gender: 'male', slot: 'accessory', shape: 'cap', name: 'Backwards Cap', color: '#e8447a', cost: 60 },
-    { id: 'm_acc_watch', gender: 'male', slot: 'accessory', shape: 'watch', name: 'Traveler Watch', color: '#ffd166', cost: 90 },
+    { id: 'm_acc_watch', gender: 'male', slot: 'accessory', shape: 'watch', name: 'Traveler Watch', color: '#ff9e6d', cost: 90 },
     { id: 'm_acc_glasses', gender: 'male', slot: 'accessory', shape: 'glasses', name: 'Round Glasses', color: '#2a1a33', cost: 70 },
 
     // ---------------- FEMALE : top ----------------
@@ -37,7 +37,7 @@
     { id: 'f_top_dress_gold', gender: 'female', slot: 'top', shape: 'dress', name: 'Golden Hour Dress', color: '#ffb347', cost: 220 },
     { id: 'f_top_blouse', gender: 'female', slot: 'top', shape: 'blouse', name: 'Soft Blouse', color: '#fff3e6', accent: '#ff5d8f', cost: 90 },
     { id: 'f_top_hoodie_rose', gender: 'female', slot: 'top', shape: 'hoodie', name: 'Rose Hoodie', color: '#e8447a', cost: 130 },
-    { id: 'f_top_tee', gender: 'female', slot: 'top', shape: 'tee', name: 'Sunny Tee', color: '#ffd166', cost: 80 },
+    { id: 'f_top_tee', gender: 'female', slot: 'top', shape: 'tee', name: 'Sunny Tee', color: '#ff9e6d', cost: 80 },
 
     // ---------------- FEMALE : bottom (ignored when top shape is dress) ----------------
     { id: 'f_bottom_skirt', gender: 'female', slot: 'bottom', shape: 'skirt', name: 'Twirl Skirt', color: '#c9a7ff', cost: 70 },
@@ -47,16 +47,16 @@
     // ---------------- FEMALE : shoes ----------------
     { id: 'f_shoes_basic', gender: 'female', slot: 'shoes', shape: 'sneaker', name: 'Classic Sneakers', color: '#eeeeee', cost: 0 },
     { id: 'f_shoes_heels', gender: 'female', slot: 'shoes', shape: 'heels', name: 'Sunset Heels', color: '#e8447a', cost: 130 },
-    { id: 'f_shoes_gold', gender: 'female', slot: 'shoes', shape: 'sneaker', name: 'Golden Runners', color: '#ffd166', cost: 220 },
+    { id: 'f_shoes_gold', gender: 'female', slot: 'shoes', shape: 'sneaker', name: 'Golden Runners', color: '#ff9e6d', cost: 220 },
 
     // ---------------- FEMALE : hair ----------------
     { id: 'f_hair_basic', gender: 'female', slot: 'hair', shape: 'basic', name: 'Down & Natural', color: '#3a2a20', cost: 0 },
     { id: 'f_hair_bow', gender: 'female', slot: 'hair', shape: 'bow', name: 'Rose Bow', color: '#ff5d8f', cost: 60 },
-    { id: 'f_hair_flower', gender: 'female', slot: 'hair', shape: 'flowerCrown', name: 'Flower Crown', color: '#ffd166', cost: 150 },
-    { id: 'f_hair_band', gender: 'female', slot: 'hair', shape: 'headband', name: 'Gold Headband', color: '#ffd166', cost: 90 },
+    { id: 'f_hair_flower', gender: 'female', slot: 'hair', shape: 'flowerCrown', name: 'Flower Crown', color: '#ff9e6d', cost: 150 },
+    { id: 'f_hair_band', gender: 'female', slot: 'hair', shape: 'headband', name: 'Gold Headband', color: '#ff9e6d', cost: 90 },
 
     // ---------------- FEMALE : accessory ----------------
-    { id: 'f_acc_necklace', gender: 'female', slot: 'accessory', shape: 'necklace', name: 'Heart Necklace', color: '#ffd166', cost: 80 },
+    { id: 'f_acc_necklace', gender: 'female', slot: 'accessory', shape: 'necklace', name: 'Heart Necklace', color: '#ff9e6d', cost: 80 },
     { id: 'f_acc_earrings', gender: 'female', slot: 'accessory', shape: 'earrings', name: 'Star Earrings', color: '#c9a7ff', cost: 60 }
   ];
 

@@ -53,7 +53,7 @@
   var POWERUPS = [
     { id: 'flameShield', label: 'Flame Shield', icon: '🔥', color: '#ffb199', duration: 9, desc: 'A wider shield for a while.' },
     { id: 'windBreaker', label: 'Wind Breaker', icon: '🌬️', color: '#7fd4ff', duration: 8, desc: 'Everything that gets through hits softer.' },
-    { id: 'warmth', label: 'Warmth', icon: '☀️', color: '#ffd166', duration: 6, desc: 'A burst of strength, and faster healing.' },
+    { id: 'warmth', label: 'Warmth', icon: '☀️', color: '#ff9e6d', duration: 6, desc: 'A burst of strength, and faster healing.' },
     { id: 'loveEnergy', label: 'Love Energy', icon: '❤️', color: '#ff5d8f', duration: 10, desc: 'Every block counts double.' },
     { id: 'eternalFlame', label: 'Eternal Flame', icon: '✨', color: '#c9a7ff', duration: 4, desc: 'Nothing can touch the flame right now.' }
   ];
@@ -418,7 +418,7 @@
     G.strength = Math.min(MAX_STRENGTH, G.strength + 6);
     G.score += 12;
     AudioSys.play('collect');
-    spawnBurst(em.x, em.y, '#ffd166', 6);
+    spawnBurst(em.x, em.y, '#ff9e6d', 6);
   }
 
   function activatePowerup(def) {
@@ -524,7 +524,7 @@
     });
 
     G.embers.forEach(function (em) {
-      drawGlossyBadge(em.x, em.y, em.r, em.isPowerup ? em.def.color : '#ffd166', em.isPowerup ? em.def.icon : '✨');
+      drawGlossyBadge(em.x, em.y, em.r, em.isPowerup ? em.def.color : '#ff9e6d', em.isPowerup ? em.def.icon : '✨');
     });
 
     G.hazards.forEach(function (hz) {
@@ -574,7 +574,7 @@
     var g1 = ctx.createLinearGradient(0, 6, 0, -h);
     g1.addColorStop(0, '#e8447a');
     g1.addColorStop(0.5, '#ff8a5b');
-    g1.addColorStop(1, '#ffd166');
+    g1.addColorStop(1, '#ff9e6d');
     ctx.fillStyle = g1;
     ctx.fill();
 
@@ -599,7 +599,7 @@
     ctx.globalAlpha = 0.85;
     var grad = ctx.createRadialGradient(G.shieldX - r * 0.3, G.shieldY - r * 0.3, 4, G.shieldX, G.shieldY, r);
     grad.addColorStop(0, 'rgba(255,255,255,0.5)');
-    grad.addColorStop(0.7, G.sheltering ? 'rgba(255,209,102,0.35)' : 'rgba(127,212,255,0.28)');
+    grad.addColorStop(0.7, G.sheltering ? 'rgba(255,158,109,0.35)' : 'rgba(127,212,255,0.28)');
     grad.addColorStop(1, 'rgba(127,212,255,0)');
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(G.shieldX, G.shieldY, r, 0, Math.PI * 2); ctx.fill();
@@ -706,6 +706,7 @@
     document.getElementById('ktfPlayAgainBtn').onclick = function () { document.getElementById('ktfResultOverlay').classList.remove('active'); beginRun(); };
     document.getElementById('ktfBackBtn').onclick = function () { document.getElementById('ktfResultOverlay').classList.remove('active'); global.HSBus.emit('nav', 'minigames-select'); };
     AudioSys.play('levelLose');
+    if (window.NadiaLove) window.NadiaLove.moment(isBest && finalTime > 20 ? 'achievement' : currentStage() >= 4 ? 'levelComplete' : 'levelFail', { stars: currentStage() >= 7 ? 3 : 2 });
   }
 
   function beginRun() {

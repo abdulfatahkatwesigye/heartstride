@@ -220,14 +220,14 @@
       var rad = r * 1.05;
       c.beginPath();
       c.arc(Math.cos(ang) * rad, Math.sin(ang) * rad, r * 0.08, 0, Math.PI * 2);
-      c.fillStyle = withAlpha('#ffd166', 0.85);
+      c.fillStyle = withAlpha('#ff9e6d', 0.85);
       c.fill();
     }
     c.restore();
   }
 
   function drawRainbow(c, cx, cy, r, t) {
-    var colors = ['#ff5d8f', '#ffb347', '#ffd166', '#8fd18a', '#7fd4ff', '#c9a7ff'];
+    var colors = ['#ff5d8f', '#ffb347', '#ff9e6d', '#8fd18a', '#7fd4ff', '#c9a7ff'];
     c.save();
     c.translate(cx, cy);
     c.rotate(t / 900);
@@ -266,9 +266,9 @@
       var w = r * 0.9, h = r * 0.62;
       roundRect(c, cx - w / 2, cy - h / 2 + r * 0.15, w, h, r * 0.14);
       c.fill();
-      c.strokeStyle = '#ffd166'; c.lineWidth = r * 0.14; c.lineCap = 'round';
+      c.strokeStyle = '#ff9e6d'; c.lineWidth = r * 0.14; c.lineCap = 'round';
       c.beginPath(); c.arc(cx, cy - r * 0.15, r * 0.32, Math.PI, 0); c.stroke();
-      c.fillStyle = '#ffd166';
+      c.fillStyle = '#ff9e6d';
       c.beginPath(); c.arc(cx, cy + r * 0.12, r * 0.09, 0, Math.PI * 2); c.fill();
       c.restore();
     }
@@ -776,7 +776,7 @@
         wave.clearedPositions.forEach(function (p) { cx += p.col; cy += p.row; });
         cx /= wave.clearedPositions.length; cy /= wave.clearedPositions.length;
         var px = originX + cx * cellSize + cellSize / 2, py = originY + cy * cellSize + cellSize / 2;
-        spawnFloatText(px, py, '+' + wave.scoreGain, { color: combo >= 3 ? '#ff9ad4' : '#ffd166', size: combo >= 3 ? 19 : 15 });
+        spawnFloatText(px, py, '+' + wave.scoreGain, { color: combo >= 3 ? '#ff9ad4' : '#ff9e6d', size: combo >= 3 ? 19 : 15 });
         punchBoard(Math.max(combo, wave.comboGroups));
       }
       renderObjectives();
@@ -859,6 +859,12 @@
 
     AudioSys.play(won ? 'levelWin' : 'levelLose');
     if (won) Animations.confettiBurst(32);
+    if (window.NadiaLove) {
+      if (won) {
+        var chapterEnd = Levels.CHAPTERS.some(function (c) { return c.levelRange[1] === S.level.id; });
+        window.NadiaLove.moment(S.level.id === 30 && isNewCompletion ? 'gameComplete' : chapterEnd && isNewCompletion ? 'chapterComplete' : 'levelComplete', { stars: stars, level: S.level.id, levels: 30, firstClear: isNewCompletion, hard: S.moves <= 2 });
+      } else window.NadiaLove.moment('levelFail');
+    }
 
     var msgCtx = won ? (S.moves <= 2 ? 'levelCompleteHard' : 'levelComplete') : 'levelFail';
     var showMsg = Messages.shouldShow(0.8);

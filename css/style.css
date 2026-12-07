@@ -9,7 +9,7 @@
   --c-rose:#ff5d8f;
   --c-rose-deep:#e8447a;
   --c-peach:#ffb199;
-  --c-gold:#ffd166;
+  --c-gold:#ff9e6d;
   --c-cream:#fff6ef;
   --c-lilac:#c9a7ff;
   --c-sky:#7fd4ff;
@@ -260,7 +260,7 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
 .hs-figure.female{ animation: bobIdleAlt 3.6s ease-in-out infinite; margin-left:-14px; }
 .hs-figure .hs-hair{ transition: d .3s; }
 .hs-hands-link{ position:absolute; bottom: 38%; left:50%; width:26px; height:5px; transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(255,209,102,.9), rgba(255,93,143,.9));
+  background: linear-gradient(90deg, rgba(255,158,109,.9), rgba(255,93,143,.9));
   border-radius:6px; opacity:0; transition: opacity .5s; z-index:3; }
 .hs-hands-link.linked{ opacity:1; }
 .hs-figure.lead{ z-index:2; }
@@ -280,7 +280,7 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
   radial-gradient(1.5px 1.5px at 10% 55%, #fff, transparent);
   opacity:.6; animation: sparkleTwinkle 4s ease-in-out infinite; }
 .cine-glow{ position:absolute; top:-10%; left:50%; width:70%; height:50%; transform:translateX(-50%);
-  background: radial-gradient(circle, rgba(255,209,102,.25), transparent 70%); filter: blur(10px); }
+  background: radial-gradient(circle, rgba(255,158,109,.25), transparent 70%); filter: blur(10px); }
 .cine-particles{ position:absolute; inset:0; overflow:hidden; }
 .cine-particles span{ position:absolute; bottom:-10px; font-size: 14px; opacity:.8; animation: floatUp linear infinite; }
 .cine-road{ position:absolute; bottom:0; left:0; right:0; height:22%;
@@ -330,7 +330,7 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
   background: rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.15);
   position:relative;
 }
-.map-node.completed .map-node-dot{ background: linear-gradient(160deg, var(--c-gold), var(--c-rose)); border-color: transparent; box-shadow: 0 6px 16px rgba(255,209,102,.35); }
+.map-node.completed .map-node-dot{ background: linear-gradient(160deg, var(--c-gold), var(--c-rose)); border-color: transparent; box-shadow: 0 6px 16px rgba(255,158,109,.35); }
 .map-node.current .map-node-dot{ animation: ripplePulse 2s infinite; border-color: var(--c-rose); }
 .map-node.locked{ opacity:.35; pointer-events:none; }
 .map-node-label{ font-size:.82rem; font-weight:700; color:var(--c-cream); }
@@ -376,7 +376,7 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
   flex-shrink:0; padding: 8px 14px; border-radius:999px; font-size:.78rem; font-weight:700;
   background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); color: var(--c-lilac); cursor:pointer;
 }
-.wardrobe-slot-btn.active{ background: rgba(255,209,102,.18); color: var(--c-gold); border-color: rgba(255,209,102,.4); }
+.wardrobe-slot-btn.active{ background: rgba(255,158,109,.18); color: var(--c-gold); border-color: rgba(255,158,109,.4); }
 .wardrobe-items{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
 .wardrobe-item{
   aspect-ratio:1; border-radius: var(--radius-sm); background: rgba(255,255,255,.06);
@@ -397,7 +397,7 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
   border-radius: var(--radius-md); padding:16px; text-align:center;
   background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
 }
-.reward-card.claimed{ background: rgba(255,209,102,.1); border-color: rgba(255,209,102,.35); }
+.reward-card.claimed{ background: rgba(255,158,109,.1); border-color: rgba(255,158,109,.35); }
 .reward-card.locked{ opacity:.4; }
 .reward-card-icon{ font-size:1.8rem; margin-bottom:6px; }
 .reward-card h5{ margin:0 0 4px; font-size:.82rem; color:var(--c-cream); }
@@ -442,7 +442,7 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
 .sgc-badge{
   font-family: var(--font-display); font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   font-size: clamp(1.3rem, 6vw, 1.9rem); color: var(--c-gold);
-  text-shadow: 0 0 24px rgba(255,209,102,.55), 0 4px 14px rgba(0,0,0,.5);
+  text-shadow: 0 0 24px rgba(255,158,109,.55), 0 4px 14px rgba(0,0,0,.5);
   opacity:0; min-height:1.4em;
 }
 .sgc-badge.show{ animation: sgcBadgeIn 1.7s cubic-bezier(.22,.9,.34,1) both; }

@@ -318,7 +318,7 @@
     pairGroup.add(leadFigure, followFigure);
     handLink = new THREE.Mesh(
       new THREE.CylinderGeometry(0.045, 0.045, 1, 6),
-      new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x5c3a10, roughness: 0.4 })
+      new THREE.MeshStandardMaterial({ color: 0xff9e6d, emissive: 0x5c2418, roughness: 0.4 })
     );
     scene.add(handLink);
   }
@@ -648,7 +648,7 @@
     cable.position.y = HIGH_Y;
     group.add(cable);
     for (var i = -1; i <= 1; i++) {
-      var flag = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 4), stdMat(i === 0 ? '#ffd166' : color, { emissiveIntensity: 0.4 }));
+      var flag = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 4), stdMat(i === 0 ? '#ff9e6d' : color, { emissiveIntensity: 0.4 }));
       flag.rotation.x = Math.PI;
       flag.position.set(i * 0.5, HIGH_Y - 0.15, 0);
       group.add(flag);
@@ -780,7 +780,7 @@
   var WORLD_OBSTACLE_THEMES = {
     'first-road': {
       low: function () { return buildCrateObstacle('#c9955f'); },
-      high: function () { return buildCableObstacle('#ffd166'); },
+      high: function () { return buildCableObstacle('#ff9e6d'); },
       side: function () { return buildBarrelObstacle('#c96b4a'); },
       moving: function () { return buildBarrelObstacle('#e8916b'); }
     },
@@ -812,11 +812,11 @@
       low: function () { return buildCarObstacle('#241a3a', '#ff5d8f'); },
       high: function () { return buildStreetlightObstacle('#241a3a', '#ff5d8f'); },
       side: function () { return buildCarObstacle('#2a1550', '#7fd4ff'); },
-      moving: function () { return buildCarObstacle('#3a1550', '#ffd166'); }
+      moving: function () { return buildCarObstacle('#3a1550', '#ff9e6d'); }
     },
     'dream-kingdom': {
       low: function () { return buildCrystalPillarObstacle('#c9a7ff'); },
-      high: function () { return buildFloatingArchObstacle('#ffd166'); },
+      high: function () { return buildFloatingArchObstacle('#ff9e6d'); },
       side: function () { return buildFloatingOrbObstacle('#ff9ad4'); },
       moving: function () { return buildFloatingOrbObstacle('#7fd4ff'); }
     }
@@ -876,7 +876,7 @@
   var COLLECT_TYPES = [
     { id: 'heart', color: '#ff5d8f', value: 2 },
     { id: 'rose', color: '#e8447a', value: 3 },
-    { id: 'star', color: '#ffd166', value: 4 },
+    { id: 'star', color: '#ff9e6d', value: 4 },
     { id: 'diamond', color: '#7fd4ff', value: 6 },
     { id: 'note', color: '#c9a7ff', value: 5 },
     { id: 'fragment', color: '#ffb199', value: 8 }
@@ -932,7 +932,7 @@
   // ------------------------------------------------------------------
   var POWERUPS = [
     { id: 'loveMagnet', icon: '❤️', label: 'Love Magnet', color: '#ff5d8f', duration: 8, kind: 'magnet', desc: 'Pulling nearby hearts in.' },
-    { id: 'foreverShoes', icon: '👟', label: 'Forever Shoes', color: '#ffd166', duration: 10, kind: 'doubleJump', desc: 'A second jump, whenever you need it.' },
+    { id: 'foreverShoes', icon: '👟', label: 'Forever Shoes', color: '#ff9e6d', duration: 10, kind: 'doubleJump', desc: 'A second jump, whenever you need it.' },
     { id: 'loveWings', icon: '🪽', label: 'Love Wings', color: '#c9a7ff', duration: 6, kind: 'glide', desc: 'Floating over everything for a while.' },
     { id: 'togetherShield', icon: '🛡️', label: 'Together Shield', color: '#7fd4ff', duration: 14, kind: 'shield', desc: 'One hit, absorbed together.' },
     { id: 'heartRush', icon: '⚡', label: 'Heart Rush', color: '#ffb199', duration: 7, kind: 'rush', desc: 'Faster, and every heart counts double.' },
@@ -1587,6 +1587,7 @@
       unlockedNew = true;
     }
     Storage.save();
+    if (window.NadiaLove) window.NadiaLove.moment(unlockedNew ? 'worldUnlocked' : survived === false ? 'levelFail' : 'levelComplete', { stars: isBest ? 3 : 2, firstClear: isBest });
 
     var msg = Messages.shouldShow(0.85) ? Messages.get('runComplete') : null;
     var card = document.getElementById('runResultCard');

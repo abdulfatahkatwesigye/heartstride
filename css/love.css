@@ -372,3 +372,16 @@ html, body{ background:var(--page) !important; }
 .hr-car span{ text-align:center; }
 .hr-car.sel{ border:2px solid var(--ink); }
 .hr-car.locked{ opacity:.45; }
+
+/* ---------------- Original games: cards in the love look ---------------- */
+.modal-overlay{ background:rgba(42,15,28,.42) !important; backdrop-filter:blur(6px); }
+.modal-card{ background:var(--page) !important; color:var(--ink) !important; border:0 !important; border-radius:24px !important; box-shadow:0 30px 70px rgba(150,25,70,.28) !important; }
+.modal-card h3, .modal-card h2{ font-family:var(--head) !important; font-weight:800 !important; letter-spacing:-.02em; color:var(--ink) !important; }
+.modal-card p, .modal-card li, .modal-card label, .modal-card span:not([class*="star"]):not([class*="icon"]), .modal-card .result-stat-row, .modal-card small{ color:var(--ink2) !important; }
+.modal-card strong, .modal-card b, .modal-card [class*="num"], .modal-card [class*="value"]{ color:var(--ink) !important; }
+.modal-card .result-message, .modal-card [class*="unlock"]{ color:var(--tomato) !important; font-weight:600; }
+.modal-card .btn{ border-radius:999px !important; font-family:var(--body) !important; box-shadow:none !important; }
+.modal-card .btn-primary, .modal-card .btn:not(.btn-ghost):not(.btn-choice){ background:var(--tomato) !important; color:#fff !important; border:2px solid var(--tomato) !important; }
+.modal-card .btn-ghost, .modal-card .btn-choice{ background:#fff !important; color:var(--ink) !important; border:2px solid var(--ink) !important; }
+.modal-card [class*="level-btn"], .modal-card [class*="lvl-btn"], .modal-card [class*="level-tile"]{ background:#fff !important; color:var(--ink) !important; border:1.5px solid var(--line) !important; box-shadow:none !important; }
+.modal-card [class*="level-btn"][disabled], .modal-card [class*="level-tile"].locked{ opacity:.45; }

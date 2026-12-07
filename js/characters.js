@@ -37,7 +37,7 @@
       extra = '<g transform="translate(64,14) rotate(18)"><path d="M-8 0 L0 -6 L0 6 Z" fill="' + shade(color === '#3a2a20' ? '#ff5d8f' : color, 0) + '" fill-opacity="0"/></g>' +
               '<g transform="translate(63,12)"><circle r="4" fill="#ff5d8f"/><path d="M-9 0 Q-2 -6 0 0 Q-2 6 -9 0 Z" fill="#ff5d8f"/><path d="M9 0 Q2 -6 0 0 Q2 6 9 0 Z" fill="#ff5d8f"/></g>';
     } else if (shape === 'flowerCrown') {
-      extra = '<g fill="#ffd166">' +
+      extra = '<g fill="#ff9e6d">' +
         '<circle cx="34" cy="14" r="3.4"/><circle cx="42" cy="8" r="3.4"/><circle cx="52" cy="7" r="3.4"/><circle cx="61" cy="10" r="3.4"/><circle cx="67" cy="17" r="3.4"/>' +
         '</g><g fill="#ff5d8f"><circle cx="34" cy="14" r="1.6"/><circle cx="42" cy="8" r="1.6"/><circle cx="52" cy="7" r="1.6"/><circle cx="61" cy="10" r="1.6"/><circle cx="67" cy="17" r="1.6"/></g>';
     } else if (shape === 'headband') {

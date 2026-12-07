@@ -42,7 +42,7 @@
     confettiBurst: function (count) {
       var L = layers().particleLayer;
       if (!L) return;
-      var colors = ['#ff5d8f', '#ffd166', '#c9a7ff', '#7fd4ff', '#ff8a5b'];
+      var colors = ['#ff5d8f', '#ff9e6d', '#c9a7ff', '#7fd4ff', '#ff8a5b'];
       count = count || 26;
       for (var i = 0; i < count; i++) {
         var el = document.createElement('span');

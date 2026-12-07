@@ -35,7 +35,7 @@
   // ------------------------------------------------------------------
   var COLORS = {
     rose: { name: 'Rose', icon: '🌹', c: '#ff5d8f', l: '#ffb8cf', d: '#c93a6b' },
-    gold: { name: 'Gold', icon: '☀️', c: '#ffd166', l: '#fff0c2', d: '#d99b2b' },
+    gold: { name: 'Gold', icon: '☀️', c: '#ff9e6d', l: '#fff0c2', d: '#d99b2b' },
     blue: { name: 'Blue', icon: '💧', c: '#7fd4ff', l: '#d6f2ff', d: '#3a9ad6' },
     mint: { name: 'Mint', icon: '🍃', c: '#7ee0b5', l: '#d4f8e7', d: '#3aa97c' },
     lilac: { name: 'Lilac', icon: '💜', c: '#c9a7ff', l: '#eee3ff', d: '#8d67d6' }
@@ -378,10 +378,10 @@
             '<path d="' + FUSE_D + '" fill="none" stroke="#d6a07a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 3"/>' +
             '<g transform="translate(79 11)">' +
               '<g class="db-spark">' +
-                '<circle r="7.5" fill="#ffd166" opacity=".35"/><circle r="4.3" fill="#ffd166"/><circle r="2" fill="#fff6ef"/>' +
+                '<circle r="7.5" fill="#ff9e6d" opacity=".35"/><circle r="4.3" fill="#ff9e6d"/><circle r="2" fill="#fff6ef"/>' +
                 '<path d="M0 -10V-6.5 M0 6.5V10 M-10 0H-6.5 M6.5 0H10" stroke="#fff0c2" stroke-width="1.5" stroke-linecap="round"/>' +
               '</g>' +
-              '<g class="db-bloom">' + petals + '<circle r="2.1" fill="#ffd166"/></g>' +
+              '<g class="db-bloom">' + petals + '<circle r="2.1" fill="#ff9e6d"/></g>' +
             '</g>' +
           '</g>' +
           '<g transform="translate(10 30)">' +

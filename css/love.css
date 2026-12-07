@@ -364,3 +364,11 @@ html, body{ background:var(--page) !important; }
 .dh-swatch.sel{ box-shadow:0 0 0 2.5px var(--ink); }
 .dh-swatch.locked{ opacity:.35; filter:grayscale(.6); }
 .lk-controls:has(.dh-row){ flex-direction:column; align-items:stretch; }
+
+/* ---------------- Heart Racing ---------------- */
+.hr-cars{ display:flex; gap:8px; }
+.hr-car{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 4px; border-radius:14px; border:1.5px solid var(--line); background:#fff; cursor:pointer; font:600 11.5px/1.2 var(--body); color:var(--ink); }
+.hr-car i{ width:40px; height:20px; border-radius:8px 8px 5px 5px; background:var(--c); box-shadow:inset 0 -5px 0 rgba(0,0,0,.18); }
+.hr-car span{ text-align:center; }
+.hr-car.sel{ border:2px solid var(--ink); }
+.hr-car.locked{ opacity:.45; }
